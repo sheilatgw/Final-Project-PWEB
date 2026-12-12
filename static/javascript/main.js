@@ -60,7 +60,10 @@ document.getElementById('prevProducts').addEventListener('click', () => {
 
 const loginLink = document.getElementById('loginLink')
 const accountLink = document.getElementById('accountLink')
+const accountMenu = document.getElementById('accountMenu')
 const accountName = document.getElementById('accountName')
+const accountDropdown = document.getElementById('accountDropdown')
+const logoutButton = document.getElementById('logoutButton')
 
 function updateAccountHeader() {
   let user = null
@@ -73,12 +76,34 @@ function updateAccountHeader() {
 
   if (user) {
     accountLink.hidden = true
-    accountName.hidden = false
+    accountMenu.hidden = false
     accountName.textContent = user.name
   } else {
     accountLink.hidden = false
-    accountName.hidden = true
+    accountMenu.hidden = true
   }
 }
+
+accountName.addEventListener('click', () => {
+  accountDropdown.hidden = !accountDropdown.hidden
+})
+
+logoutButton.addEventListener('click', async () => {
+  try {
+    const response = await fetch('/auth/logout', {
+      method: 'POST',
+      credentials: 'include',
+    })
+
+    if (!response.ok) {
+      throw new Error('Logout failed')
+    }
+
+    localStorage.removeItem('maisonUser')
+    window.location.href = '/'
+  } catch (error) {
+    alert(error.message)
+  }
+})
 
 updateAccountHeader()

@@ -66,7 +66,7 @@
     </nav>
 
     <div
-      class="header-actions flex items-center justify-end gap-[20px] max-[650px]:gap-[10px]">
+      class="flex items-center justify-end gap-[20px] max-[650px]:gap-[10px]">
       <button class="relative cursor-pointer border-0 bg-transparent p-[5px]"
         id="bagButton" aria-label="Shopping bag">
         <svg
@@ -85,9 +85,27 @@
         Login
       </a>
 
-      <a href="/account"
-        class="account-name text-[#222] no-underline text-[13px] font-semibold"
-        id="accountName" hidden></a>
+      <div class="relative" id="accountMenu" hidden>
+  <button
+    id="accountName"
+    type="button"
+    class="cursor-pointer text-[#222] text-[13px] font-semibold"
+  ></button>
+
+  <div
+    id="accountDropdown"
+    class="absolute right-0 top-full z-20 mt-3 w-32 border border-[#eee] bg-white p-2 shadow-lg"
+    hidden
+  >
+    <button
+      id="logoutButton"
+      type="button"
+      class="w-full px-3 py-2 text-left text-sm hover:bg-[#f7f5f2]"
+    >
+      Logout
+    </button>
+  </div>
+</div>
     </div>
   </header>
 
