@@ -36,6 +36,10 @@ func main() {
 		http.ServeFile(w, r, "templates/login.html")
 	})
 
+	mux.Handle("GET /admin", requireAdminPage(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		http.ServeFile(w, r, "templates/admin.html")
+	})))
+
 	mux.HandleFunc("GET /register", func(w http.ResponseWriter, r *http.Request) {
 		http.ServeFile(w, r, "templates/register.html")
 	})
