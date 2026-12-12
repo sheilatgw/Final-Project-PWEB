@@ -1,82 +1,53 @@
 package main
 
 import (
-	"encoding/json"
 	"log"
 	"net/http"
-	"strings"
-
-	"github.com/google/uuid"
+	"os"
 )
 
-type server struct {
-	addr string
-}
-
-func (s *server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
-
-	if r.Method == "GET" && r.URL.Path == "/users" {
-		userList := make([]User, 0, len(users))
-
-		for _, user := range users {
-			userList = append(userList, user)
-		}
-
-		writeJSON(w, http.StatusOK, userList)
-		return
-	}
-
-	if r.Method == "GET" {
-		parts := strings.Split(r.URL.Path, "/")
-		if len(parts) == 3 && parts[1] == "users" {
-			id := parts[2]
-
-			user, exist := users[id]
-			if !exist {
-				http.Error(w, "User not found", http.StatusNotFound)
-				return
-			}
-
-			writeJSON(w, http.StatusOK, user)
-
-			return
-		}
-	}
-
-	if r.Method == "POST" && r.URL.Path == "/users" {
-		var request CreateUserRequest
-
-		err := json.NewDecoder(r.Body).Decode(&request)
-		if err != nil {
-			http.Error(w, "Invalid JSON body", http.StatusBadRequest)
-			return
-		}
-
-		if strings.TrimSpace(request.Name) == "" {
-			http.Error(w, "name shouldnt be empty", http.StatusBadRequest)
-			return
-		}
-
-		newID := uuid.New().String()
-		newUser := User{
-			ID:   newID,
-			Name: request.Name,
-		}
-
-		users[newID] = newUser
-
-		writeJSON(w, http.StatusCreated, newUser)
-		return
-	}
-
-	http.Error(w, "Not Found", http.StatusNotFound)
-}
-
 func main() {
-	srv := &server{
-		addr: ":8080",
+	if os.Getenv("SESSION_SECRET") == "" {
+		log.Fatal("SESSION_SECRET environment variable is required")
 	}
-	log.Println("Server is running....")
 
-	http.ListenAndServe(srv.addr, srv)
+	connectDatabase()
+	defer db.Close()
+
+	if os.Getenv("SEED_ADMIN") == "true" {
+		seedAdmin()
+	}
+
+	mux := http.NewServeMux()
+
+	mux.HandleFunc("POST /auth/register", registerHandler)
+	mux.HandleFunc("POST /auth/login", loginHandler)
+	mux.Handle("POST /auth/logout", requireAuth(http.HandlerFunc(logoutHandler)))
+	mux.Handle("GET /auth/me", requireAuth(http.HandlerFunc(meHandler)))
+
+	mux.Handle("GET /users", requireAdmin(http.HandlerFunc(getUsersListHandler)))
+	mux.Handle("GET /users/{id}", requireAdmin(http.HandlerFunc(getUserHandler)))
+
+	mux.HandleFunc("GET /{$}", func(w http.ResponseWriter, r *http.Request) {
+		http.ServeFile(w, r, "templates/index.html")
+	})
+
+	mux.HandleFunc("GET /login", func(w http.ResponseWriter, r *http.Request) {
+		http.ServeFile(w, r, "templates/login.html")
+	})
+
+	mux.HandleFunc("GET /register", func(w http.ResponseWriter, r *http.Request) {
+		http.ServeFile(w, r, "templates/register.html")
+	})
+
+	mux.Handle("/static/", http.StripPrefix(
+		"/static/",
+		http.FileServer(http.Dir("static")),
+	))
+
+	log.Println("Server is running on :8080")
+
+	if err := http.ListenAndServe(":8080", mux); err != nil {
+		log.Fatal(err)
+	}
 }

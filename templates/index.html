@@ -1,11 +1,435 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id" class="scroll-smooth motion-reduce:scroll-auto">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>E-commerce</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Discover your next beauty essential at SEPH0RA Beauty." />
+  <title>SEPH0RA — Beauty, thoughtfully chosen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+    rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ["DM Sans", "Arial", "sans-serif"],
+            serif: ["Playfair Display", "Georgia", "serif"]
+          }
+        }
+      }
+    }
+  </script>
 </head>
-<body>
-    
+
+<body class="m-0 bg-white font-sans text-[#171614]">
+  <div
+    class="h-[34px] bg-[#171614] text-white flex items-center justify-center gap-[13px] text-[9px] tracking-[1.5px] font-semibold max-[650px]:h-[30px] max-[650px]:text-[7px] max-[650px]:tracking-[1px] max-[650px]:gap-[7px]">
+    <span>YOUR BEAUTY ROUTINE, UPGRADED</span>
+    <span class="text-[#c7a98a]">✦</span>
+    <span>FREE SHIPPING ON ORDERS OVER Rp500.000</span>
+  </div>
+
+  <header
+    class="h-[82px] px-[5.5%] grid grid-cols-[1fr_auto_1fr] items-center bg-white relative z-10 border-b border-[#f0eee9] max-[900px]:px-[4%] max-[650px]:h-[68px] max-[650px]:grid-cols-[42px_1fr_1fr] max-[650px]:px-[5%]">
+    <button
+      class="menu-toggle hidden relative cursor-pointer border-0 bg-transparent p-[5px] max-[650px]:flex max-[650px]:flex-col max-[650px]:gap-[5px] max-[650px]:w-[28px]"
+      id="menuToggle" aria-label="Open menu" aria-expanded="false">
+      <span
+        class="max-[650px]:h-px max-[650px]:w-[19px] max-[650px]:bg-[#171614]"></span>
+      <span
+        class="max-[650px]:h-px max-[650px]:w-[19px] max-[650px]:bg-[#171614]"></span>
+    </button>
+
+    <a class="text-[27px] font-bold tracking-[4px] max-[650px]:text-[22px] max-[650px]:tracking-[3px] max-[650px]:justify-self-center" href="/">
+      SEPH0RA<span class="text-[#b58b69]">.</span>
+    </a>
+
+    <nav
+      class="flex gap-[32px] max-[900px]:gap-4 max-[650px]:hidden max-[650px]:absolute max-[650px]:top-[68px] max-[650px]:left-0 max-[650px]:right-0 max-[650px]:bg-white max-[650px]:px-[6%] max-[650px]:pt-[20px] max-[650px]:pb-[25px] max-[650px]:shadow-[0_12px_18px_#00000012] max-[650px]:flex-col max-[650px]:gap-[20px] [&.open]:flex"
+      id="mainNav" aria-label="Main navigation">
+      <a class="text-[11px] font-semibold text-[#514e49] transition-colors duration-200 hover:text-[#a77e5c] motion-reduce:transition-none max-[900px]:text-[10px] max-[650px]:text-[12px]"
+        href="#new">New in</a>
+      <a class="text-[11px] font-semibold text-[#514e49] transition-colors duration-200 hover:text-[#a77e5c] motion-reduce:transition-none max-[900px]:text-[10px] max-[650px]:text-[12px]"
+        href="#categories">Makeup</a>
+      <a class="text-[11px] font-semibold text-[#514e49] transition-colors duration-200 hover:text-[#a77e5c] motion-reduce:transition-none max-[900px]:text-[10px] max-[650px]:text-[12px]"
+        href="#categories">Skincare</a>
+      <a class="text-[11px] font-semibold text-[#514e49] transition-colors duration-200 hover:text-[#a77e5c] motion-reduce:transition-none max-[900px]:text-[10px] max-[650px]:text-[12px]"
+        href="#bestsellers">Best sellers</a>
+      <a class="text-[11px] font-semibold text-[#514e49] transition-colors duration-200 hover:text-[#a77e5c] motion-reduce:transition-none max-[900px]:text-[10px] max-[650px]:text-[12px]"
+        href="#discover">Discover</a>
+    </nav>
+
+    <div
+      class="header-actions flex items-center justify-end gap-[20px] max-[650px]:gap-[10px]">
+      <button class="relative cursor-pointer border-0 bg-transparent p-[5px]"
+        id="bagButton" aria-label="Shopping bag">
+        <svg
+          class="w-[20px] h-[20px] fill-none stroke-current stroke-[1.5] stroke-linecap-round stroke-linejoin-round max-[650px]:w-[18px]"
+          viewBox="0 0 24 24">
+          <path d="M5 8h14l1 13H4L5 8Z" />
+          <path d="M9 9V6a3 3 0 0 1 6 0v3" />
+        </svg>
+        <span
+          class="absolute -right-1 -top-1 bg-[#171614] text-white w-[15px] h-[15px] rounded-full text-[9px] grid place-items-center"
+          id="bagCount">0</span>
+      </button>
+      <a href="/login"
+        class="icon-button account-button relative cursor-pointer border-0 bg-transparent p-[5px] max-[650px]:hidden"
+        id="accountLink" aria-label="Account">
+        Login
+      </a>
+
+      <a href="/account"
+        class="account-name text-[#222] no-underline text-[13px] font-semibold"
+        id="accountName" hidden></a>
+    </div>
+  </header>
+
+  <main>
+    <section
+      class="h-[min(690px,70vw)] min-h-[520px] relative overflow-hidden bg-[#b6a18d] text-white max-[650px]:h-[650px] max-[650px]:min-h-0"
+      id="new">
+      <img
+        class="absolute inset-0 w-full h-full object-cover object-[center_48%] max-[650px]:object-[58%_center]"
+        src="https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?auto=format&fit=crop&w=2200&q=88"
+        alt="Luxury skincare bottles arranged on a warm neutral background">
+      <div
+        class="absolute inset-0 w-full h-full object-cover bg-[linear-gradient(90deg,rgba(20,17,14,.64),rgba(20,17,14,.2)_58%,rgba(20,17,14,.03))] max-[650px]:bg-[linear-gradient(90deg,rgba(20,17,14,.62),rgba(20,17,14,.12))]">
+      </div>
+      <div
+        class="absolute left-[10%] top-1/2 -translate-y-[47%] max-w-[540px] max-[650px]:left-[7%] max-[650px]:right-[5%] max-[650px]:top-[47%]">
+        <p
+          class="text-[9px] tracking-[2.1px] font-bold text-[#f0d8c2] m-0 mb-[17px]">
+          THE NEW BEAUTY EDIT · 2026</p>
+        <h1
+          class="font-serif font-medium text-[clamp(54px,7vw,91px)] leading-[.99] tracking-[-2.5px] m-0 mb-[22px] max-[650px]:text-[59px]">
+          Feel good.<br><em class="font-medium">Look like you.</em></h1>
+        <p
+          class="text-[13px] leading-[1.9] text-[#f3eee8] m-0 mb-[29px] max-[650px]:text-[12px]">
+          A little ritual. A lot of confidence.<br>Find the products that feel
+          like you.</p>
+        <a class="inline-flex items-center gap-[38px] px-[20px] py-[16px] text-[9px] tracking-[1.4px] font-bold bg-white text-[#171614]"
+          href="#bestsellers">SHOP THE EDIT <span
+            class="text-[15px]">↗</span></a>
+      </div>
+      <div
+        class="absolute bottom-[27px] left-[5.5%] flex items-center gap-[13px] text-[8px] tracking-[1.5px] [&>span:first-child]:text-[10px] max-[650px]:left-[7%] max-[650px]:text-[7px]">
+        <span>01</span><span
+          class="caption-line w-[38px] h-px bg-white"></span><span>THE EVERYDAY
+          GLOW COLLECTION</span></div>
+    </section>
+
+    <section
+      class="h-[83px] border-b border-[#e7e3dc] flex justify-center items-center gap-[8vw] max-[900px]:gap-[4vw] max-[650px]:h-auto max-[650px]:py-[20px] max-[650px]:px-[6%] max-[650px]:grid max-[650px]:grid-cols-2 max-[650px]:gap-[17px]"
+      aria-label="Store benefits">
+      <div
+        class="flex items-center gap-[11px] text-[10px] text-[#625e58] tracking-[.2px] max-[650px]:text-[9px]">
+        <span
+          class="trust-icon text-[18px] text-[#a77e5c]">✦</span><span>Curated
+          beauty essentials</span></div>
+      <div
+        class="flex items-center gap-[11px] text-[10px] text-[#625e58] tracking-[.2px] max-[650px]:text-[9px]">
+        <span class="trust-icon text-[18px] text-[#a77e5c]">♡</span><span>Only
+          the good stuff</span></div>
+      <div
+        class="flex items-center gap-[11px] text-[10px] text-[#625e58] tracking-[.2px] max-[650px]:text-[9px] max-[650px]:col-span-2">
+        <span
+          class="trust-icon text-[18px] text-[#a77e5c]">↗</span><span>Complimentary
+          samples</span></div>
+    </section>
+
+    <section
+      class="px-[7%] pt-[100px] pb-[110px] max-[650px]:px-[6%] max-[650px]:pt-[68px] max-[650px]:pb-[70px]"
+      id="categories">
+      <div
+        class="flex items-end justify-between mb-[31px] max-[650px]:mb-[23px]">
+        <div>
+          <p
+            class="text-[9px] tracking-[2.1px] font-bold text-[#9b795d] m-0 mb-[17px]">
+            FIND YOUR FEEL-GOOD</p>
+          <h2
+            class="font-serif font-medium text-[clamp(35px,4vw,49px)] leading-[1.1] tracking-[-1px] m-0 max-[650px]:text-[37px]">
+            Beauty, your way.</h2>
+        </div>
+        <a class="text-[9px] tracking-[1.2px] font-bold pb-[7px] transition-colors duration-200 hover:text-[#a77e5c] motion-reduce:transition-none max-[650px]:text-[8px]"
+          href="#bestsellers">EXPLORE ALL <span
+            class="text-[14px] ml-[12px]">↗</span></a>
+      </div>
+      <div
+        class="grid grid-cols-[1.2fr_1fr_1fr] gap-[17px] max-[650px]:grid-cols-2 max-[650px]:gap-[10px]">
+        <a class="h-[390px] relative overflow-hidden bg-[#e9e4dd] max-[900px]:h-[310px] max-[650px]:h-[290px] max-[650px]:col-span-2"
+          href="#bestsellers">
+          <img
+            class="w-full h-full object-cover transition-transform duration-[600ms] group-hover:scale-[1.045] motion-reduce:transition-none"
+            src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=900&q=85"
+            alt="Makeup products">
+          <span
+            class="absolute inset-0 bg-[linear-gradient(0deg,rgba(0,0,0,.55),transparent_56%)]"></span><span
+            class="category-label absolute bottom-[27px] left-[27px] text-white grid gap-[7px] max-[650px]:left-[16px] max-[650px]:bottom-[17px]"><small
+              class="text-[8px] tracking-[1.5px] max-[650px]:text-[7px]">01 /
+              EXPRESS YOURSELF</small><strong
+              class="font-serif font-medium text-[34px] max-[650px]:text-[27px]">Makeup</strong><i
+              class="not-italic absolute right-[-65px] bottom-[5px] text-[20px] max-[650px]:right-[-48px]">↗</i></span>
+        </a>
+        <a class="h-[390px] relative overflow-hidden bg-[#e9e4dd] max-[900px]:h-[310px] max-[650px]:h-[235px]"
+          href="#bestsellers">
+          <img
+            class="w-full h-full object-cover transition-transform duration-[600ms] group-hover:scale-[1.045] motion-reduce:transition-none"
+            src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=900&q=85"
+            alt="Skincare products">
+          <span
+            class="absolute inset-0 bg-[linear-gradient(0deg,rgba(0,0,0,.55),transparent_56%)]"></span><span
+            class="category-label absolute bottom-[27px] left-[27px] text-white grid gap-[7px] max-[650px]:left-[16px] max-[650px]:bottom-[17px]"><small
+              class="text-[8px] tracking-[1.5px] max-[650px]:text-[7px]">02 /
+              YOUR DAILY RITUAL</small><strong
+              class="font-serif font-medium text-[34px] max-[650px]:text-[27px]">Skincare</strong><i
+              class="not-italic absolute right-[-65px] bottom-[5px] text-[20px] max-[650px]:right-[-48px]">↗</i></span>
+        </a>
+        <a class="h-[390px] relative overflow-hidden bg-[#e9e4dd] max-[900px]:h-[310px] max-[650px]:h-[235px]"
+          href="#bestsellers">
+          <img
+            class="w-full h-full object-cover transition-transform duration-[600ms] group-hover:scale-[1.045] motion-reduce:transition-none"
+            src="https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=900&q=85"
+            alt="Perfume bottle">
+          <span
+            class="absolute inset-0 bg-[linear-gradient(0deg,rgba(0,0,0,.55),transparent_56%)]"></span><span
+            class="category-label absolute bottom-[27px] left-[27px] text-white grid gap-[7px] max-[650px]:left-[16px] max-[650px]:bottom-[17px]"><small
+              class="text-[8px] tracking-[1.5px] max-[650px]:text-[7px]">03 /
+              LEAVE A LITTLE MAGIC</small><strong
+              class="font-serif font-medium text-[34px] max-[650px]:text-[27px]">Fragrance</strong><i
+              class="not-italic absolute right-[-65px] bottom-[5px] text-[20px] max-[650px]:right-[-48px]">↗</i></span>
+        </a>
+      </div>
+    </section>
+
+    <section
+      class="bg-[#f7f5f0] px-[7%] pt-[94px] pb-[105px] max-[650px]:px-[6%] max-[650px]:pt-[68px] max-[650px]:pb-[70px]"
+      id="bestsellers">
+      <div
+        class="flex items-end justify-between mb-[31px] max-[650px]:mb-[23px]">
+        <div>
+          <p
+            class="text-[9px] tracking-[2.1px] font-bold text-[#9b795d] m-0 mb-[17px]">
+            THE CROWD-PLEASERS</p>
+          <h2
+            class="font-serif font-medium text-[clamp(35px,4vw,49px)] leading-[1.1] tracking-[-1px] m-0 max-[650px]:text-[37px]">
+            Most wanted.</h2>
+        </div>
+        <div class="flex gap-2"><button
+            class="w-[37px] h-[37px] border border-[#d7d1c8] rounded-full bg-transparent cursor-pointer text-[17px] transition-all duration-200 hover:bg-[#171614] hover:text-white hover:border-[#171614] motion-reduce:transition-none"
+            id="prevProducts" aria-label="Previous products">←</button><button
+            class="arrow-button w-[37px] h-[37px] border border-[#d7d1c8] rounded-full bg-transparent cursor-pointer text-[17px] transition-all duration-200 hover:bg-[#171614] hover:text-white hover:border-[#171614] motion-reduce:transition-none"
+            id="nextProducts" aria-label="Next products">→</button></div>
+      </div>
+      <div
+        class="product-grid grid grid-cols-[repeat(4,minmax(0,1fr))] gap-[18px] max-[900px]:gap-[12px] max-[650px]:grid-cols-[repeat(2,minmax(0,1fr))] max-[650px]:gap-x-[11px] max-[650px]:gap-y-[22px]"
+        id="productGrid">
+        <article class="product-card group min-w-0">
+          <div
+            class="product-image h-[320px] bg-[#eeeae3] relative overflow-hidden max-[900px]:h-[260px] max-[650px]:h-[220px]">
+            <span
+              class="product-tag absolute top-[13px] left-[13px] z-[2] bg-[#171614] text-white text-[8px] tracking-[1px] px-[9px] py-[7px] max-[650px]:text-[7px] max-[650px]:top-[9px] max-[650px]:left-[8px] max-[650px]:p-[6px]">BESTSELLER</span><button
+              class="wishlist absolute right-[13px] top-[11px] z-[2] border-0 bg-white rounded-full w-[30px] h-[30px] text-[19px] cursor-pointer max-[650px]:right-[8px] max-[650px]:top-[8px] max-[650px]:w-[27px] max-[650px]:h-[27px] [&.active]:text-[#a75c5c]"
+              aria-label="Add to wishlist">♡</button><img
+              class="w-full h-full object-cover mix-blend-multiply transition-transform duration-[500ms] group-hover:scale-[1.04] motion-reduce:transition-none"
+              src="https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?auto=format&fit=crop&w=700&q=85"
+              alt="Minimal skincare serum bottle"><button
+              class="quick-add absolute bottom-0 left-0 w-full border-0 bg-[rgba(255,255,255,.95)] px-[17px] py-[15px] flex justify-between text-[9px] font-bold tracking-[1.1px] cursor-pointer translate-y-full transition-transform duration-[250ms] group-hover:translate-y-0 focus:translate-y-0 motion-reduce:transition-none max-[650px]:translate-y-0 max-[650px]:px-[11px] max-[650px]:py-[11px] max-[650px]:text-[8px]"
+              data-product="Daily Dew Serum">ADD TO BAG <span
+                class="text-[16px] leading-[10px]">+</span></button></div>
+          <div class="product-info py-[17px] px-[2px] max-[650px]:pt-[12px]">
+            <p
+              class="product-brand text-[8px] tracking-[1.4px] text-[#8b8177] m-0 mb-[7px]">
+              THE SKIN STUDIO</p>
+            <h3
+              class="font-serif font-medium text-[17px] m-0 mb-[12px] max-[650px]:text-[15px]">
+              Daily Dew Serum</h3>
+            <div
+              class="product-bottom flex justify-between items-center text-[11px] font-semibold max-[900px]:block max-[900px]:leading-[2] max-[650px]:text-[10px]">
+              <span>Rp289.000</span><span
+                class="rating text-[9px] tracking-[1px] text-[#a47d5d] max-[900px]:block max-[650px]:text-[8px]">★★★★★
+                <small
+                  class="text-[9px] tracking-normal text-[#89837b]">(128)</small></span>
+            </div>
+          </div>
+        </article>
+        <article class="product-card group min-w-0">
+          <div
+            class="product-image h-[320px] bg-[#eeeae3] relative overflow-hidden max-[900px]:h-[260px] max-[650px]:h-[220px]">
+            <span
+              class="product-tag soft-tag absolute top-[13px] left-[13px] z-[2] bg-[#d8c3ae] text-[#30271f] text-[8px] tracking-[1px] px-[9px] py-[7px] max-[650px]:text-[7px] max-[650px]:top-[9px] max-[650px]:left-[8px] max-[650px]:p-[6px]">JUST
+              IN</span><button
+              class="wishlist absolute right-[13px] top-[11px] z-[2] border-0 bg-white rounded-full w-[30px] h-[30px] text-[19px] cursor-pointer max-[650px]:right-[8px] max-[650px]:top-[8px] max-[650px]:w-[27px] max-[650px]:h-[27px] [&.active]:text-[#a75c5c]"
+              aria-label="Add to wishlist">♡</button><img
+              class="w-full h-full object-cover mix-blend-multiply transition-transform duration-[500ms] group-hover:scale-[1.04] motion-reduce:transition-none"
+              src="https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=700&q=85"
+              alt="Pink lipstick"><button
+              class="quick-add absolute bottom-0 left-0 w-full border-0 bg-[rgba(255,255,255,.95)] px-[17px] py-[15px] flex justify-between text-[9px] font-bold tracking-[1.1px] cursor-pointer translate-y-full transition-transform duration-[250ms] group-hover:translate-y-0 focus:translate-y-0 motion-reduce:transition-none max-[650px]:translate-y-0 max-[650px]:px-[11px] max-[650px]:py-[11px] max-[650px]:text-[8px]"
+              data-product="Soft Matte Lip Color">ADD TO BAG <span
+                class="text-[16px] leading-[10px]">+</span></button></div>
+          <div class="product-info py-[17px] px-[2px] max-[650px]:pt-[12px]">
+            <p
+              class="product-brand text-[8px] tracking-[1.4px] text-[#8b8177] m-0 mb-[7px]">
+              COLOR THEORY</p>
+            <h3
+              class="font-serif font-medium text-[17px] m-0 mb-[12px] max-[650px]:text-[15px]">
+              Soft Matte Lip Color</h3>
+            <div
+              class="product-bottom flex justify-between items-center text-[11px] font-semibold max-[900px]:block max-[900px]:leading-[2] max-[650px]:text-[10px]">
+              <span>Rp175.000</span><span
+                class="rating text-[9px] tracking-[1px] text-[#a47d5d] max-[900px]:block max-[650px]:text-[8px]">★★★★★
+                <small
+                  class="text-[9px] tracking-normal text-[#89837b]">(96)</small></span>
+            </div>
+          </div>
+        </article>
+        <article class="product-card group min-w-0">
+          <div
+            class="product-image h-[320px] bg-[#eeeae3] relative overflow-hidden max-[900px]:h-[260px] max-[650px]:h-[220px]">
+            <button
+              class="wishlist absolute right-[13px] top-[11px] z-[2] border-0 bg-white rounded-full w-[30px] h-[30px] text-[19px] cursor-pointer max-[650px]:right-[8px] max-[650px]:top-[8px] max-[650px]:w-[27px] max-[650px]:h-[27px] [&.active]:text-[#a75c5c]"
+              aria-label="Add to wishlist">♡</button><img
+              class="w-full h-full object-cover mix-blend-multiply transition-transform duration-[500ms] group-hover:scale-[1.04] motion-reduce:transition-none"
+              src="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=700&q=85"
+              alt="Luxury face cream jar"><button
+              class="quick-add absolute bottom-0 left-0 w-full border-0 bg-[rgba(255,255,255,.95)] px-[17px] py-[15px] flex justify-between text-[9px] font-bold tracking-[1.1px] cursor-pointer translate-y-full transition-transform duration-[250ms] group-hover:translate-y-0 focus:translate-y-0 motion-reduce:transition-none max-[650px]:translate-y-0 max-[650px]:px-[11px] max-[650px]:py-[11px] max-[650px]:text-[8px]"
+              data-product="Cloud Nine Moisturizer">ADD TO BAG <span
+                class="text-[16px] leading-[10px]">+</span></button></div>
+          <div class="product-info py-[17px] px-[2px] max-[650px]:pt-[12px]">
+            <p
+              class="product-brand text-[8px] tracking-[1.4px] text-[#8b8177] m-0 mb-[7px]">
+              SUNDAY SKIN</p>
+            <h3
+              class="font-serif font-medium text-[17px] m-0 mb-[12px] max-[650px]:text-[15px]">
+              Cloud Nine Moisturizer</h3>
+            <div
+              class="product-bottom flex justify-between items-center text-[11px] font-semibold max-[900px]:block max-[900px]:leading-[2] max-[650px]:text-[10px]">
+              <span>Rp325.000</span><span
+                class="rating text-[9px] tracking-[1px] text-[#a47d5d] max-[900px]:block max-[650px]:text-[8px]">★★★★★
+                <small
+                  class="text-[9px] tracking-normal text-[#89837b]">(74)</small></span>
+            </div>
+          </div>
+        </article>
+        <article class="product-card group min-w-0">
+          <div
+            class="product-image h-[320px] bg-[#eeeae3] relative overflow-hidden max-[900px]:h-[260px] max-[650px]:h-[220px]">
+            <span
+              class="product-tag absolute top-[13px] left-[13px] z-[2] bg-[#171614] text-white text-[8px] tracking-[1px] px-[9px] py-[7px] max-[650px]:text-[7px] max-[650px]:top-[9px] max-[650px]:left-[8px] max-[650px]:p-[6px]">EDITOR'S
+              PICK</span><button
+              class="wishlist absolute right-[13px] top-[11px] z-[2] border-0 bg-white rounded-full w-[30px] h-[30px] text-[19px] cursor-pointer max-[650px]:right-[8px] max-[650px]:top-[8px] max-[650px]:w-[27px] max-[650px]:h-[27px] [&.active]:text-[#a75c5c]"
+              aria-label="Add to wishlist">♡</button><img
+              class="w-full h-full object-cover mix-blend-multiply transition-transform duration-[500ms] group-hover:scale-[1.04] motion-reduce:transition-none"
+              src="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=700&q=85"
+              alt="Elegant fragrance bottle"><button
+              class="quick-add absolute bottom-0 left-0 w-full border-0 bg-[rgba(255,255,255,.95)] px-[17px] py-[15px] flex justify-between text-[9px] font-bold tracking-[1.1px] cursor-pointer translate-y-full transition-transform duration-[250ms] group-hover:translate-y-0 focus:translate-y-0 motion-reduce:transition-none max-[650px]:translate-y-0 max-[650px]:px-[11px] max-[650px]:py-[11px] max-[650px]:text-[8px]"
+              data-product="Skin-close Eau de Parfum">ADD TO BAG <span
+                class="text-[16px] leading-[10px]">+</span></button></div>
+          <div class="product-info py-[17px] px-[2px] max-[650px]:pt-[12px]">
+            <p
+              class="product-brand text-[8px] tracking-[1.4px] text-[#8b8177] m-0 mb-[7px]">
+              NOTES & CO.</p>
+            <h3
+              class="font-serif font-medium text-[17px] m-0 mb-[12px] max-[650px]:text-[15px]">
+              Skin-close Eau de Parfum</h3>
+            <div
+              class="product-bottom flex justify-between items-center text-[11px] font-semibold max-[900px]:block max-[900px]:leading-[2] max-[650px]:text-[10px]">
+              <span>Rp649.000</span><span
+                class="rating text-[9px] tracking-[1px] text-[#a47d5d] max-[900px]:block max-[650px]:text-[8px]">★★★★★
+                <small
+                  class="text-[9px] tracking-normal text-[#89837b]">(52)</small></span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section
+      class="editorial grid grid-cols-2 min-h-[530px] bg-[#e9e4dc] max-[650px]:grid-cols-1"
+      id="discover">
+      <div
+        class="editorial-image min-h-[530px] max-[650px]:min-h-[310px] max-[650px]:h-[310px]">
+        <img class="w-full h-full object-cover"
+          src="https://images.unsplash.com/photo-1612817288484-6f916006741a?auto=format&fit=crop&w=1200&q=85"
+          alt="Beauty products in a clean editorial setting"></div>
+      <div
+        class="editorial-content py-[70px] px-[12%] flex flex-col justify-center items-start max-[900px]:py-[55px] max-[900px]:px-[9%] max-[650px]:py-[55px] max-[650px]:px-[8%] max-[650px]:pb-[65px]">
+        <p
+          class="eyebrow text-[9px] tracking-[2.1px] font-bold text-[#9b795d] m-0 mb-[17px]">
+          A NOTE FROM SEPH0RA</p>
+        <h2
+          class="font-serif font-medium text-[clamp(43px,5vw,64px)] leading-[1.08] tracking-[-1.5px] m-0 mb-[22px] max-[650px]:text-[51px]">
+          Good skin days<br>start with <em class="font-medium">you.</em></h2>
+        <p
+          class="max-w-[350px] text-[12px] leading-[2] text-[#68615a] m-0 mb-[28px]">
+          Beauty isn't about changing who you are. It's about finding the little
+          things that help you feel your best, every single day.</p><a
+          href="#categories"
+          class="text-link text-[9px] tracking-[1.2px] font-bold pb-[7px] transition-colors duration-200 hover:text-[#a77e5c] motion-reduce:transition-none max-[650px]:text-[8px]">OUR
+          BEAUTY PHILOSOPHY <span class="text-[14px] ml-[12px]">↗</span></a>
+      </div>
+    </section>
+
+    <section
+      class="text-center px-[7%] pt-[100px] pb-[105px] max-[650px]:px-[6%] max-[650px]:pt-[70px] max-[650px]:pb-[75px]">
+      <p
+        class="text-[9px] tracking-[2.1px] font-bold text-[#9b795d] m-0 mb-[15px]">
+        A LITTLE SOMETHING FOR YOU</p>
+      <h2
+        class="font-serif font-medium text-[42px] leading-[1.1] tracking-[-1px] m-0 max-[650px]:text-[34px]">
+        Love a good beauty find?</h2>
+      <p
+        class="text-[12px] text-[#77716a] mt-[14px] mb-[25px] mx-0 max-[650px]:leading-[1.8]">
+        Get first dibs on new drops, thoughtful edits, and 10% off your first
+        order.</p>
+      <form id="newsletterForm"
+        class="newsletter-form max-w-[470px] mx-auto flex border-b border-[#171614]">
+        <label class="sr-only" for="email">Email address</label><input
+          class="border-0 outline-0 py-[15px] px-[4px] flex-1 min-w-0 text-[11px]"
+          id="email" type="email" placeholder="Your email address"
+          required><button
+          class="border-0 bg-transparent text-[9px] tracking-[1px] font-bold cursor-pointer max-[650px]:text-[8px]"
+          type="submit">COUNT ME IN ↗</button></form>
+      <small class="block mt-[15px] text-[9px] text-[#99938c]"
+        id="newsletterMessage">By subscribing, you agree to receive emails from
+        SEPH0RA.</small>
+    </section>
+  </main>
+
+  <footer
+    class="bg-[#171614] text-white py-[47px] px-[5.5%] pb-[22px] max-[650px]:py-[35px] max-[650px]:px-[6%] max-[650px]:pb-[20px]">
+    <div
+      class="flex items-center gap-[28px] pb-[42px] max-[650px]:flex-wrap max-[650px]:gap-[12px]">
+      <a class="text-[24px] font-bold tracking-[4px]"
+        href="#">SEPH0RA<span class="text-[#b58b69]">.</span></a>
+      <p
+        class="font-serif italic text-[15px] text-[#bdb5ac] my-[1em] max-[650px]:text-[13px]">
+        Beauty, thoughtfully chosen.</p>
+      <div
+        class="ml-auto flex gap-[20px] max-[650px]:w-full max-[650px]:ml-0 max-[650px]:mt-[10px]">
+        <a class="text-[8px] tracking-[1.1px]" href="#">IG</a><a
+          class="text-[8px] tracking-[1.1px]" href="#">TT</a><a
+          class="text-[8px] tracking-[1.1px]" href="#">PIN</a></div>
+    </div>
+    <div
+      class="border-t border-[#393632] pt-[20px] flex justify-between gap-[20px] text-[#bdb5ac] text-[8px] tracking-[1.1px] max-[650px]:flex-col max-[650px]:gap-[15px]">
+      <span>© 2026 SEPH0RA BEAUTY</span>
+      <div class="flex gap-[22px] max-[650px]:flex-wrap max-[650px]:gap-[14px]">
+        <a href="#">CUSTOMER CARE</a><a href="#">SHIPPING & RETURNS</a><a
+          href="#">PRIVACY</a></div><span class="max-[650px]:hidden">MADE FOR
+        YOUR EVERYDAY GLOW ✦</span>
+    </div>
+  </footer>
+  <div
+    class="fixed bottom-[22px] left-1/2 -translate-x-1/2 translate-y-[20px] opacity-0 bg-[#171614] text-white px-[20px] py-[13px] text-[11px] z-[30] transition-all duration-[250ms] pointer-events-none motion-reduce:transition-none [&.show]:opacity-100 [&.show]:translate-y-0"
+    id="toast" role="status" aria-live="polite"></div>
+  <script src="/static/javascript/main.js"></script>
 </body>
+
 </html>

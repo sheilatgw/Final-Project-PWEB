@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register | Seph0ra</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="m-0 min-h-screen grid place-items-center bg-[#f7f5f2] font-[Arial,sans-serif] text-[#222]">
+  <main class="auth-card w-[min(420px,90%)] p-[40px] bg-white rounded-[12px] shadow-[0_4px_24px_#00000012]">
+    <h1 class="text-[2em] font-bold leading-normal text-center tracking-[5px] my-[0.67em]">MAISON</h1>
+    <p class="leading-normal text-center text-[#777] my-[1em]">Create your account.</p>
+
+    <form id="registerForm">
+      <label class="block mt-[18px] mb-[7px]" for="name">Full Name</label>
+      <input class="w-full p-[13px] border border-[#ddd] rounded-[6px]" id="name" type="text" required>
+
+      <label class="block mt-[18px] mb-[7px]" for="email">Email</label>
+      <input class="w-full p-[13px] border border-[#ddd] rounded-[6px]" id="email" type="email" required>
+
+      <label class="block mt-[18px] mb-[7px]" for="password">Password</label>
+      <input class="w-full p-[13px] border border-[#ddd] rounded-[6px]" id="password" type="password" minlength="8" required>
+
+      <button class="w-full p-[14px] mt-[24px] border-0 rounded-[6px] bg-[#222] text-white cursor-pointer" type="submit">CREATE ACCOUNT</button>
+      <p class="leading-normal text-center text-[#c0392b] text-[14px] my-[1em]" id="message"></p>
+    </form>
+
+    <p class="link leading-normal text-center text-[#777] mt-[20px] mb-[1em] text-[14px]">
+      Already have an account?
+      <a class="text-[#0000ee] underline" href="/login">Login</a>
+    </p>
+  </main>
+
+  <script>
+    const form = document.getElementById('registerForm');
+    const message = document.getElementById('message');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      message.textContent = 'Creating account...';
+
+      try {
+        const response = await fetch('/auth/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: document.getElementById('name').value,
+            email: document.getElementById('email').value,
+            password: document.getElementById('password').value
+          })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(data.error || 'Registration failed');
+        }
+
+        window.location.href = '/login';
+      } catch (error) {
+        message.textContent = error.message;
+      }
+    });
+  </script>
+</body>
+</html>

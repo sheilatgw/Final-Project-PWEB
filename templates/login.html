@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | Seph0ra</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="grid min-h-screen place-items-center bg-[#f7f5f2] font-sans text-[#222]">
+
+  <main class="w-[min(420px,90%)] rounded-xl bg-white p-10 shadow-[0_4px_24px_#00000012]">
+    <h1 class="text-center text-2xl font-bold tracking-[5px]">
+      MAISON
+    </h1>
+
+    <p class="mt-2 text-center text-[#777]">
+      Welcome back. Please login to your account.
+    </p>
+
+    <form id="loginForm" class="mt-6">
+      <label for="email" class="mb-[7px] mt-[18px] block">
+        Email
+      </label>
+      <input
+        id="email"
+        type="email"
+        required
+        class="w-full rounded-md border border-[#ddd] px-[13px] py-[13px] outline-none focus:border-[#222]"
+      >
+
+      <label for="password" class="mb-[7px] mt-[18px] block">
+        Password
+      </label>
+      <input
+        id="password"
+        type="password"
+        required
+        class="w-full rounded-md border border-[#ddd] px-[13px] py-[13px] outline-none focus:border-[#222]"
+      >
+
+      <button
+        type="submit"
+        class="mt-6 w-full cursor-pointer rounded-md bg-[#222] p-[14px] text-white transition hover:bg-[#444]"
+      >
+        LOGIN
+      </button>
+
+      <p id="message" class="mt-3 text-sm text-[#c0392b]"></p>
+    </form>
+
+    <p class="mt-5 text-center text-sm text-[#777]">
+      Don't have an account?
+      <a href="/register" class="font-semibold text-[#222] underline">
+        Register
+      </a>
+    </p>
+  </main>
+
+  <script>
+    const form = document.getElementById('loginForm');
+    const message = document.getElementById('message');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      message.textContent = 'Logging in...';
+
+      try {
+        const response = await fetch('/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify({
+            email: document.getElementById('email').value,
+            password: document.getElementById('password').value
+          })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(data.error || 'Login failed');
+        }
+
+        localStorage.setItem('maisonUser', JSON.stringify({
+          name: data.user.name || data.user.Name
+        }));
+
+        window.location.href = '/';
+      } catch (error) {
+        message.textContent = error.message;
+      }
+    });
+  </script>
+
+</body>
+</html>
