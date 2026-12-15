@@ -1,0 +1,50 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Successful | SEPH0RA</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="min-h-screen bg-[#f8f7f4] flex items-center justify-center px-6">
+  <main class="w-full max-w-xl bg-white border border-[#e5e2dc] p-10 text-center">
+    <div class="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-green-50 text-green-700 text-3xl">
+      ✓
+    </div>
+
+    <p class="text-xs tracking-[3px] text-[#89837b]">ORDER CONFIRMED</p>
+
+    <h1 class="mt-4 font-serif text-4xl">Thank You!</h1>
+
+    <p class="mt-4 text-sm text-[#89837b]">
+      Your order has been successfully placed.
+    </p>
+
+    <div class="mt-8 border-y border-[#e5e2dc] py-6">
+      <p class="text-xs text-[#89837b]">ORDER NUMBER</p>
+      <p id="orderCode" class="mt-2 text-lg font-semibold tracking-wide">
+        -
+      </p>
+    </div>
+
+    <p class="mt-6 text-sm text-[#89837b]">
+      Thank you for shopping with SEPH0RA.
+    </p>
+
+    <a
+      href="/"
+      class="mt-8 inline-block w-full bg-[#171614] px-6 py-4 text-xs font-semibold tracking-[2px] text-white transition hover:bg-[#393631]"
+    >
+      CONTINUE SHOPPING
+    </a>
+  </main>
+
+  <script>
+    const params = new URLSearchParams(window.location.search)
+    document.getElementById('orderCode').textContent =
+      params.get('code') || '-'
+  </script>
+</body>
+</html>

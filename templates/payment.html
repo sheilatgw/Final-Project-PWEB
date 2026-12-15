@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment | SEPH0RA</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-[#f8f7f4] text-[#171614]">
+  <header class="border-b border-[#e8e4dd] px-6 py-6 md:px-12">
+    <a href="/" class="font-serif text-2xl tracking-[5px]">SEPH0RA</a>
+  </header>
+
+  <main class="mx-auto max-w-6xl px-6 py-12 md:px-12">
+    <div class="mb-10">
+      <a href="/checkout-page" class="text-xs text-[#89837b] hover:text-black">
+        ← BACK TO CHECKOUT
+      </a>
+      <h1 class="mt-5 font-serif text-4xl">Payment</h1>
+      <p class="mt-2 text-sm text-[#89837b]">
+        Choose your preferred payment method.
+      </p>
+    </div>
+
+    <div class="grid gap-12 lg:grid-cols-[1.4fr_0.8fr]">
+
+      <section>
+        <h2 class="mb-6 font-serif text-2xl">Payment Method</h2>
+
+        <form id="paymentForm" class="space-y-6">
+
+          <label class="flex cursor-pointer items-center gap-3 border border-[#dedad2] bg-white p-5">
+            <input
+              type="radio"
+              name="paymentMethod"
+              value="credit_card"
+              checked
+              class="accent-black"
+            >
+            <span class="text-sm font-semibold">Credit Card</span>
+          </label>
+
+          <div id="creditCardFields" class="space-y-5 border border-[#dedad2] bg-white p-5">
+            <p class="text-xs text-[#89837b]">
+              DEMO ONLY — Use dummy card details. Do not enter real payment information.
+            </p>
+
+            <div>
+              <label for="cardName" class="mb-2 block text-xs font-semibold">
+                CARDHOLDER NAME
+              </label>
+              <input
+                id="cardName"
+                type="text"
+                autocomplete="off"
+                placeholder="Name on card"
+                class="w-full border border-[#dedad2] px-4 py-3 text-sm outline-none focus:border-black"
+              >
+            </div>
+
+            <div>
+              <label for="cardNumber" class="mb-2 block text-xs font-semibold">
+                CARD NUMBER
+              </label>
+              <input
+                id="cardNumber"
+                type="text"
+                inputmode="numeric"
+                maxlength="19"
+                autocomplete="off"
+                placeholder="0000 0000 0000 0000"
+                class="w-full border border-[#dedad2] px-4 py-3 text-sm outline-none focus:border-black"
+              >
+            </div>
+
+            <div class="grid grid-cols-2 gap-5">
+              <div>
+                <label for="cardExpiry" class="mb-2 block text-xs font-semibold">
+                  EXPIRY DATE
+                </label>
+                <input
+                  id="cardExpiry"
+                  type="text"
+                  maxlength="5"
+                  autocomplete="off"
+                  placeholder="MM/YY"
+                  class="w-full border border-[#dedad2] px-4 py-3 text-sm outline-none focus:border-black"
+                >
+              </div>
+
+              <div>
+                <label for="cardCvv" class="mb-2 block text-xs font-semibold">
+                  CVV
+                </label>
+                <input
+                  id="cardCvv"
+                  type="password"
+                  inputmode="numeric"
+                  maxlength="4"
+                  autocomplete="off"
+                  placeholder="CVV"
+                  class="w-full border border-[#dedad2] px-4 py-3 text-sm outline-none focus:border-black"
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- BANK TRANSFER -->
+          <label class="flex cursor-pointer items-center gap-3 border border-[#dedad2] bg-white p-5">
+            <input
+              type="radio"
+              name="paymentMethod"
+              value="bank_transfer"
+              class="accent-black"
+            >
+            <span class="text-sm font-semibold">Bank Transfer</span>
+          </label>
+
+          <div id="bankTransferFields" hidden class="border border-[#dedad2] bg-white p-5">
+            <p class="text-xs font-semibold tracking-[1px]">
+              BANK TRANSFER INSTRUCTIONS
+            </p>
+
+            <div class="mt-5 space-y-3 text-sm">
+              <div class="flex justify-between">
+                <span class="text-[#89837b]">Bank</span>
+                <span class="font-semibold">BCA (DEMO)</span>
+              </div>
+
+              <div class="flex justify-between">
+                <span class="text-[#89837b]">Account Name</span>
+                <span class="font-semibold">SEPH0RA STORE</span>
+              </div>
+
+              <div class="flex justify-between gap-4">
+                <span class="text-[#89837b]">Account Number</span>
+                <span class="font-semibold">1234567890</span>
+              </div>
+            </div>
+
+            <p class="mt-5 text-xs leading-5 text-[#89837b]">
+              This is a simulated bank transfer. No actual transfer is required.
+            </p>
+          </div>
+
+          <p id="paymentMessage" class="text-sm text-red-600"></p>
+
+          <button
+            id="placeOrderButton"
+            type="submit"
+            class="w-full bg-[#171614] px-6 py-4 text-xs font-semibold tracking-[2px] text-white transition hover:bg-[#393631] disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            PLACE ORDER
+          </button>
+        </form>
+      </section>
+
+      <!-- ORDER SUMMARY -->
+      <aside>
+        <div class="border border-[#e8e4dd] bg-white p-6">
+          <h2 class="mb-6 font-serif text-2xl">Order Summary</h2>
+
+          <div id="paymentItems" class="space-y-5">
+            <p class="text-sm text-[#89837b]">Loading items...</p>
+          </div>
+
+          <div class="mt-6 space-y-3 border-t border-[#e8e4dd] pt-5 text-sm">
+            <div class="flex justify-between">
+              <span class="text-[#89837b]">Subtotal</span>
+              <span id="paymentSubtotal">Rp0</span>
+            </div>
+
+            <div class="flex justify-between">
+              <span class="text-[#89837b]">Shipping</span>
+              <span>Free</span>
+            </div>
+
+            <div class="flex justify-between border-t border-[#e8e4dd] pt-4 font-semibold">
+              <span>Total</span>
+              <span id="paymentTotal">Rp0</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <script src="/static/javascript/payment.js"></script>
+</body>
+</html>

@@ -59,12 +59,26 @@ func main() {
 
 	mux.Handle("DELETE /cart/items/{id}", requireAuth(http.HandlerFunc(deleteCartItemHandler)))
 
+	mux.Handle("POST /orders", requireAuth(http.HandlerFunc(createOrderHandler)))
+
 	mux.HandleFunc("GET /register", func(w http.ResponseWriter, r *http.Request) {
 		http.ServeFile(w, r, "templates/register.html")
 	})
 
 	mux.HandleFunc("GET /cart-page", func(w http.ResponseWriter, r *http.Request) {
 		http.ServeFile(w, r, "templates/cart.html")
+	})
+
+	mux.HandleFunc("GET /checkout-page", func(w http.ResponseWriter, r *http.Request) {
+		http.ServeFile(w, r, "templates/checkout.html")
+	})
+
+	mux.HandleFunc("GET /payment-page", func(w http.ResponseWriter, r *http.Request) {
+		http.ServeFile(w, r, "templates/payment.html")
+	})
+
+	mux.HandleFunc("GET /order-success", func(w http.ResponseWriter, r *http.Request) {
+		http.ServeFile(w, r, "templates/order-success.html")
 	})
 
 	mux.Handle("/static/", http.StripPrefix(
