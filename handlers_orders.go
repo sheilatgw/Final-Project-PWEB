@@ -6,6 +6,7 @@ import (
 	"encoding/hex"
 	"encoding/json"
 	"net/http"
+	"strconv"
 )
 
 type CreateOrderRequest struct {
@@ -251,6 +252,210 @@ func createOrderHandler(w http.ResponseWriter, r *http.Request) {
 		"total":      total,
 		"status":     "pending",
 	})
+}
+
+
+func getOrdersHandler(w http.ResponseWriter, r *http.Request) {
+	user, ok := r.Context().Value(userContextKey).(User)
+	if !ok {
+		writeJSON(w, http.StatusUnauthorized, map[string]string{
+			"error": "Unauthorized",
+		})
+		return
+	}
+
+	rows, err := db.Query(`
+		SELECT
+			id,
+			order_code,
+			total,
+			status,
+			payment_method,
+			DATE_FORMAT(created_at, '%Y-%m-%d %H:%i:%s')
+		FROM orders
+		WHERE user_id = ?
+		ORDER BY created_at DESC
+	`, user.ID)
+
+	if err != nil {
+		writeJSON(w, http.StatusInternalServerError, map[string]string{
+			"error": "Failed to fetch orders",
+		})
+		return
+	}
+	defer rows.Close()
+
+	type Order struct {
+		ID            uint    `json:"id"`
+		OrderCode     string  `json:"order_code"`
+		Total         float64 `json:"total"`
+		Status        string  `json:"status"`
+		PaymentMethod string  `json:"payment_method"`
+		CreatedAt     string  `json:"created_at"`
+	}
+
+	orders := []Order{}
+
+	for rows.Next() {
+		var order Order
+
+		if err := rows.Scan(
+			&order.ID,
+			&order.OrderCode,
+			&order.Total,
+			&order.Status,
+			&order.PaymentMethod,
+			&order.CreatedAt,
+		); err != nil {
+			writeJSON(w, http.StatusInternalServerError, map[string]string{
+				"error": "Failed to read orders",
+			})
+			return
+		}
+
+		orders = append(orders, order)
+	}
+
+	if err := rows.Err(); err != nil {
+		writeJSON(w, http.StatusInternalServerError, map[string]string{
+			"error": "Failed to read orders",
+		})
+		return
+	}
+
+	writeJSON(w, http.StatusOK, orders)
+}
+
+func getOrderDetailHandler(w http.ResponseWriter, r *http.Request) {
+	user, ok := r.Context().Value(userContextKey).(User)
+	if !ok {
+		writeJSON(w, http.StatusUnauthorized, map[string]string{
+			"error": "Unauthorized",
+		})
+		return
+	}
+
+	orderID, err := strconv.ParseUint(r.PathValue("id"), 10, 32)
+	if err != nil || orderID == 0 {
+		writeJSON(w, http.StatusBadRequest, map[string]string{
+			"error": "Invalid order ID",
+		})
+		return
+	}
+
+	type OrderItem struct {
+		ID          uint    `json:"id"`
+		ProductID   *uint   `json:"product_id"`
+		ProductName string  `json:"product_name"`
+		Price       float64 `json:"price"`
+		Quantity    uint    `json:"quantity"`
+		Subtotal    float64 `json:"subtotal"`
+	}
+
+	type OrderDetail struct {
+		ID              uint        `json:"id"`
+		OrderCode       string      `json:"order_code"`
+		Total           float64     `json:"total"`
+		Status          string      `json:"status"`
+		PaymentMethod   string      `json:"payment_method"`
+		ShippingAddress string      `json:"shipping_address"`
+		CreatedAt       string      `json:"created_at"`
+		Items           []OrderItem `json:"items"`
+	}
+
+	var order OrderDetail
+
+	err = db.QueryRow(`
+		SELECT
+			id,
+			order_code,
+			total,
+			status,
+			payment_method,
+			shipping_address,
+			DATE_FORMAT(created_at, '%Y-%m-%d %H:%i:%s')
+		FROM orders
+		WHERE id = ? AND user_id = ?
+	`, orderID, user.ID).Scan(
+		&order.ID,
+		&order.OrderCode,
+		&order.Total,
+		&order.Status,
+		&order.PaymentMethod,
+		&order.ShippingAddress,
+		&order.CreatedAt,
+	)
+
+	if err == sql.ErrNoRows {
+		writeJSON(w, http.StatusNotFound, map[string]string{
+			"error": "Order not found",
+		})
+		return
+	}
+
+	if err != nil {
+		writeJSON(w, http.StatusInternalServerError, map[string]string{
+			"error": "Failed to fetch order",
+		})
+		return
+	}
+
+	rows, err := db.Query(`
+		SELECT
+			id,
+			product_id,
+			product_name,
+			price,
+			quantity
+		FROM order_items
+		WHERE order_id = ?
+		ORDER BY id ASC
+	`, orderID)
+
+	if err != nil {
+		writeJSON(w, http.StatusInternalServerError, map[string]string{
+			"error": "Failed to fetch order items",
+		})
+		return
+	}
+	defer rows.Close()
+
+	order.Items = []OrderItem{}
+
+	for rows.Next() {
+		var item OrderItem
+		var productID sql.NullInt64
+
+		if err := rows.Scan(
+			&item.ID,
+			&productID,
+			&item.ProductName,
+			&item.Price,
+			&item.Quantity,
+		); err != nil {
+			writeJSON(w, http.StatusInternalServerError, map[string]string{
+				"error": "Failed to read order items",
+			})
+			return
+		}
+
+		if productID.Valid {
+			id := uint(productID.Int64)
+			item.ProductID = &id
+		}
+
+		item.Subtotal = item.Price * float64(item.Quantity)
+		order.Items = append(order.Items, item)
+	}
+
+	if err := rows.Err(); err != nil {
+		writeJSON(w, http.StatusInternalServerError, map[string]string{
+			"error": "Failed to read order items",
+		})
+		return
+	}
+
+	writeJSON(w, http.StatusOK, order)
 }
 
 var _ = sql.ErrNoRows

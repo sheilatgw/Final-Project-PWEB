@@ -61,6 +61,10 @@ func main() {
 
 	mux.Handle("POST /orders", requireAuth(http.HandlerFunc(createOrderHandler)))
 
+	mux.Handle("GET /orders", requireAuth(http.HandlerFunc(getOrdersHandler)))
+
+	mux.Handle("GET /orders/{id}", requireAuth(http.HandlerFunc(getOrderDetailHandler)))
+
 	mux.HandleFunc("GET /register", func(w http.ResponseWriter, r *http.Request) {
 		http.ServeFile(w, r, "templates/register.html")
 	})
@@ -80,6 +84,14 @@ func main() {
 	mux.HandleFunc("GET /order-success", func(w http.ResponseWriter, r *http.Request) {
 		http.ServeFile(w, r, "templates/order-success.html")
 	})
+
+	mux.Handle("GET /orders-page", requireAuth(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		http.ServeFile(w, r, "templates/orders.html")
+	})))
+
+	mux.Handle("GET /order-detail", requireAuth(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		http.ServeFile(w, r, "templates/order-detail.html")
+	})))
 
 	mux.Handle("/static/", http.StripPrefix(
 		"/static/",

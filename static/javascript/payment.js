@@ -28,7 +28,6 @@ function escapeHTML(value = '') {
   })[char])
 }
 
-// Switch payment method
 paymentForm.querySelectorAll('input[name="paymentMethod"]').forEach((radio) => {
   radio.addEventListener('change', () => {
     const isCreditCard = radio.value === 'credit_card' && radio.checked

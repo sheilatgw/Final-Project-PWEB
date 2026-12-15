@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Details | SEPH0RA</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="min-h-screen bg-[#faf9f6] text-[#252525]">
+
+    <!-- Header -->
+    <header class="border-b border-gray-200 bg-white">
+        <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
+            <a href="/" class="text-2xl font-semibold tracking-[0.25em]">
+                SEPH0RA
+            </a>
+
+            <a href="/orders-page"
+               class="text-sm tracking-wide hover:underline">
+                MY ORDERS
+            </a>
+        </div>
+    </header>
+
+    <main class="mx-auto max-w-5xl px-6 py-12">
+
+        <!-- Back -->
+        <a href="/orders-page"
+           class="mb-8 inline-flex items-center gap-2 text-sm text-gray-500 hover:text-black">
+            ← Back to My Orders
+        </a>
+
+        <!-- Heading -->
+        <div class="mb-8">
+            <p class="mb-2 text-xs tracking-[0.2em] text-gray-500">
+                ORDER INFORMATION
+            </p>
+
+            <h1 class="text-3xl font-semibold">
+                Order Details
+            </h1>
+        </div>
+
+        <!-- Message -->
+        <div id="detailMessage"
+             class="hidden mb-6 rounded-lg border border-gray-200 bg-white p-5 text-sm">
+        </div>
+
+        <!-- Order Content -->
+        <div id="orderDetail" class="hidden space-y-6">
+
+            <!-- Order Summary -->
+            <section class="rounded-xl border border-gray-200 bg-white p-6">
+                <div class="flex flex-col justify-between gap-4 sm:flex-row">
+                    <div>
+                        <p class="mb-2 text-xs tracking-widest text-gray-400">
+                            ORDER NUMBER
+                        </p>
+
+                        <h2 id="orderCode" class="text-lg font-semibold"></h2>
+                    </div>
+
+                    <div>
+                        <p class="mb-2 text-xs tracking-widest text-gray-400">
+                            ORDER STATUS
+                        </p>
+
+                        <span id="orderStatus"
+                              class="inline-block rounded-full px-4 py-2 text-xs font-medium">
+                        </span>
+                    </div>
+                </div>
+
+                <div class="mt-6 grid gap-5 border-t border-gray-100 pt-6 sm:grid-cols-2">
+                    <div>
+                        <p class="mb-1 text-xs text-gray-400">Order Date</p>
+                        <p id="orderDate" class="text-sm font-medium"></p>
+                    </div>
+
+                    <div>
+                        <p class="mb-1 text-xs text-gray-400">Payment Method</p>
+                        <p id="paymentMethod" class="text-sm font-medium"></p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Order Items -->
+            <section class="rounded-xl border border-gray-200 bg-white p-6">
+                <h2 class="mb-6 text-lg font-semibold">Order Items</h2>
+
+                <div id="orderItems" class="divide-y divide-gray-100"></div>
+
+                <div class="mt-6 flex justify-between border-t border-gray-200 pt-5">
+                    <p class="font-semibold">Total</p>
+                    <p id="orderTotal" class="text-lg font-semibold"></p>
+                </div>
+            </section>
+
+            <!-- Shipping Address -->
+            <section class="rounded-xl border border-gray-200 bg-white p-6">
+                <h2 class="mb-5 text-lg font-semibold">
+                    Shipping Address
+                </h2>
+
+                <div id="shippingAddress" class="space-y-2 text-sm text-gray-600"></div>
+            </section>
+
+        </div>
+
+    </main>
+
+    <script src="/static/javascript/order-detail.js"></script>
+</body>
+</html>
