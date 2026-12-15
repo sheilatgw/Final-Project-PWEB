@@ -10,9 +10,7 @@ import (
 
 const sessionCookieName = "seph0ra_session"
 
-var sessionStore = sessions.NewCookieStore(
-	[]byte(os.Getenv("SESSION_SECRET")),
-)
+var sessionStore *sessions.CookieStore
 
 func setSessionCookie(w http.ResponseWriter, r *http.Request, userID uint) error {
 	session, err := sessionStore.Get(r, sessionCookieName)

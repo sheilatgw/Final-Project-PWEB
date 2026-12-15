@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Bag | Seph0ra</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-[#f7f5f2] font-sans text-[#222]">
+
+  <header class="border-b border-[#e5e2de] bg-white px-6 py-5">
+    <a href="/" class="block text-center text-2xl font-bold tracking-[6px]">
+      SEPH0RA
+    </a>
+  </header>
+
+  <main class="mx-auto max-w-6xl px-5 py-10">
+    <h1 class="mb-8 text-2xl font-semibold">Your Bag</h1>
+
+    <div class="grid gap-10 lg:grid-cols-[1fr_350px]">
+
+      <section>
+        <div id="cartItems" class="space-y-5">
+          <p class="text-sm text-[#777]">Loading your bag...</p>
+        </div>
+
+        <p id="cartMessage" class="mt-4 text-sm text-red-600"></p>
+      </section>
+
+      <aside class="h-fit border border-[#e5e2de] bg-white p-6">
+        <h2 class="mb-5 text-lg font-semibold">Order Summary</h2>
+
+        <div class="flex justify-between text-sm">
+          <span>Subtotal</span>
+          <span id="cartSubtotal">Rp0</span>
+        </div>
+
+        <div class="mt-4 flex justify-between border-t border-[#e5e2de] pt-4 font-semibold">
+          <span>Total</span>
+          <span id="cartTotal">Rp0</span>
+        </div>
+
+        <a
+          id="checkoutButton"
+          href="/payment-page"
+          class="mt-6 block bg-[#222] px-5 py-4 text-center text-sm font-semibold tracking-wider text-white transition hover:bg-[#444]"
+        >
+          PROCEED TO CHECKOUT
+        </a>
+
+        <a href="/" class="mt-4 block text-center text-sm underline">
+          Continue Shopping
+        </a>
+      </aside>
+
+    </div>
+  </main>
+
+  <script src="/static/javascript/cart.js"></script>
+</body>
+</html>

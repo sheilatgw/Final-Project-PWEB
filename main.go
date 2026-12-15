@@ -4,21 +4,31 @@ import (
 	"log"
 	"net/http"
 	"os"
+
+	"github.com/gorilla/sessions"
+	"github.com/joho/godotenv"
 )
 
 func main() {
-	if os.Getenv("SESSION_SECRET") == "" {
-		log.Fatal("SESSION_SECRET environment variable is required")
-	}
+    if err := godotenv.Load(); err != nil {
+        log.Fatal("Error loading .env file:", err)
+    }
 
-	connectDatabase()
-	defer db.Close()
+    sessionSecret := os.Getenv("SESSION_SECRET")
+    if sessionSecret == "" {
+        log.Fatal("SESSION_SECRET environment variable is required")
+    }
 
-	if os.Getenv("SEED_ADMIN") == "true" {
-		seedAdmin()
-	}
+    sessionStore = sessions.NewCookieStore([]byte(sessionSecret))
 
-	mux := http.NewServeMux()
+    connectDatabase()
+    defer db.Close()
+
+    if os.Getenv("SEED_ADMIN") == "true" {
+        seedAdmin()
+    }
+
+    mux := http.NewServeMux()
 
 	mux.HandleFunc("POST /auth/register", registerHandler)
 	mux.HandleFunc("POST /auth/login", loginHandler)
@@ -40,8 +50,21 @@ func main() {
 		http.ServeFile(w, r, "templates/admin.html")
 	})))
 
+	mux.HandleFunc("GET /products", productsHandler)
+	mux.Handle("GET /cart", requireAuth(http.HandlerFunc(getCartHandler)))
+
+	mux.Handle("POST /cart/items", requireAuth(http.HandlerFunc(addCartItemHandler)))
+
+	mux.Handle("PATCH /cart/items/{id}", requireAuth(http.HandlerFunc(updateCartItemHandler)))
+
+	mux.Handle("DELETE /cart/items/{id}", requireAuth(http.HandlerFunc(deleteCartItemHandler)))
+
 	mux.HandleFunc("GET /register", func(w http.ResponseWriter, r *http.Request) {
 		http.ServeFile(w, r, "templates/register.html")
+	})
+
+	mux.HandleFunc("GET /cart-page", func(w http.ResponseWriter, r *http.Request) {
+		http.ServeFile(w, r, "templates/cart.html")
 	})
 
 	mux.Handle("/static/", http.StripPrefix(
