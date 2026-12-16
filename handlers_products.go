@@ -34,6 +34,11 @@ func productsHandler(w http.ResponseWriter, r *http.Request) {
 		query += ` AND is_bestseller = TRUE`
 	}
 
+	if categoryID := r.URL.Query().Get("category_id"); categoryID != "" {
+		query += ` AND category_id = ?`
+		args = append(args, categoryID)
+	}
+
 	query += ` ORDER BY created_at DESC`
 
 	rows, err := db.Query(query, args...)
@@ -428,4 +433,104 @@ func adminCategoriesHandler(w http.ResponseWriter, r *http.Request) {
 	}
 
 	writeJSON(w, http.StatusOK, categories)
+}
+
+func categoriesHandler(w http.ResponseWriter, r *http.Request) {
+	rows, err := db.Query(`
+		SELECT id, name
+		FROM categories
+		ORDER BY name ASC
+	`)
+
+	if err != nil {
+		writeJSON(w, http.StatusInternalServerError, map[string]string{
+			"error": "Failed to fetch categories",
+		})
+		return
+	}
+	defer rows.Close()
+
+	type Category struct {
+		ID   uint64 `json:"id"`
+		Name string `json:"name"`
+	}
+
+	categories := []Category{}
+
+	for rows.Next() {
+		var category Category
+
+		if err := rows.Scan(&category.ID, &category.Name); err != nil {
+			writeJSON(w, http.StatusInternalServerError, map[string]string{
+				"error": "Failed to read categories",
+			})
+			return
+		}
+
+		categories = append(categories, category)
+	}
+
+	if err := rows.Err(); err != nil {
+		writeJSON(w, http.StatusInternalServerError, map[string]string{
+			"error": "Failed to read categories",
+		})
+		return
+	}
+
+	writeJSON(w, http.StatusOK, categories)
+}
+
+func productDetailHandler(w http.ResponseWriter, r *http.Request) {
+	id, err := strconv.ParseUint(r.PathValue("id"), 10, 64)
+
+	if err != nil || id == 0 {
+		http.NotFound(w, r)
+		return
+	}
+
+	var product Product
+	var brand, description, imageURL sql.NullString
+
+	err = db.QueryRow(`
+		SELECT
+			id, category_id, name, brand, slug,
+			description, price, image_url, stock, is_bestseller
+		FROM products
+		WHERE id = ? AND is_active = TRUE
+	`, id).Scan(
+		&product.ID,
+		&product.CategoryID,
+		&product.Name,
+		&brand,
+		&product.Slug,
+		&description,
+		&product.Price,
+		&imageURL,
+		&product.Stock,
+		&product.IsBestseller,
+	)
+
+	if err == sql.ErrNoRows {
+		http.NotFound(w, r)
+		return
+	}
+
+	if err != nil {
+		writeJSON(w, http.StatusInternalServerError, map[string]string{
+			"error": "Failed to fetch product",
+		})
+		return
+	}
+
+	if brand.Valid {
+		product.Brand = &brand.String
+	}
+	if description.Valid {
+		product.Description = &description.String
+	}
+	if imageURL.Valid {
+		product.ImageURL = &imageURL.String
+	}
+
+	writeJSON(w, http.StatusOK, product)
 }

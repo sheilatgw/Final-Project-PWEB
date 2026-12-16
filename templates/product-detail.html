@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details | SEPH0RA</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body { font-family: 'DM Sans', sans-serif; }
+    </style>
+</head>
+
+<body class="bg-white text-[#171614]">
+
+    <header class="flex h-[82px] items-center justify-between border-b border-[#f0eee9] px-[7%]">
+        <a href="/" class="text-2xl font-bold tracking-[4px]">
+            SEPH0RA<span class="text-[#b58b69]">.</span>
+        </a>
+
+        <div class="flex items-center gap-6">
+            <a href="/" class="text-sm text-gray-500 hover:text-black">Home</a>
+            <button id="bagButton" class="text-sm font-semibold">
+                Bag (<span id="bagCount">0</span>)
+            </button>
+        </div>
+    </header>
+
+    <main class="mx-auto max-w-6xl px-6 py-12 md:py-20">
+
+        <a href="/" class="text-xs text-gray-400 hover:text-black">
+            ← BACK TO HOME
+        </a>
+
+        <div id="loading" class="py-32 text-center text-gray-400">
+            Loading product...
+        </div>
+
+        <div id="errorMessage" class="hidden py-32 text-center">
+            <h1 class="font-serif text-3xl">Product not found</h1>
+            <p class="mt-3 text-sm text-gray-500">
+                This product may no longer be available.
+            </p>
+            <a href="/" class="mt-6 inline-block text-sm underline">
+                Return to homepage
+            </a>
+        </div>
+
+        <section id="productContent" class="mt-10 hidden grid-cols-1 gap-12 md:grid-cols-2 md:gap-20">
+
+            <div class="aspect-[4/5] overflow-hidden bg-[#f5f2ed]">
+                <img id="productImage"
+                     class="h-full w-full object-cover"
+                     alt="">
+            </div>
+
+            <div class="flex flex-col justify-center">
+
+                <p id="productBrand"
+                   class="text-xs font-semibold uppercase tracking-[2px] text-[#9b795d]">
+                </p>
+
+                <h1 id="productName"
+                    class="mt-4 font-serif text-4xl leading-tight md:text-5xl">
+                </h1>
+
+                <p id="productPrice"
+                   class="mt-6 text-xl font-semibold">
+                </p>
+
+                <div class="my-8 border-y border-[#eeeae4] py-6">
+                    <p class="text-xs font-semibold uppercase tracking-widest text-gray-400">
+                        Product Description
+                    </p>
+
+                    <p id="productDescription"
+                       class="mt-4 text-sm leading-8 text-gray-600">
+                    </p>
+                </div>
+
+                <div class="flex items-center justify-between text-sm">
+                    <span class="text-gray-500">Availability</span>
+                    <span id="productStock" class="font-medium"></span>
+                </div>
+
+                <button id="addToBagButton"
+                        class="mt-8 w-full bg-[#171614] px-6 py-5 text-xs font-bold tracking-[1.5px] text-white transition hover:bg-[#393632] disabled:cursor-not-allowed disabled:bg-gray-300">
+                    ADD TO BAG
+                </button>
+
+                <p id="actionMessage"
+                   class="mt-4 text-center text-sm text-gray-500">
+                </p>
+
+                <div class="mt-10 space-y-4 border-t border-[#eeeae4] pt-6 text-xs text-gray-500">
+                    <p>✦ Carefully selected beauty essentials</p>
+                    <p>✦ Secure checkout</p>
+                    <p>✦ Complimentary shipping on qualifying orders</p>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <script src="/static/javascript/product-detail.js"></script>
+</body>
+</html>

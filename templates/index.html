@@ -28,13 +28,6 @@
 </head>
 
 <body class="m-0 bg-white font-sans text-[#171614]">
-  <div
-    class="h-[34px] bg-[#171614] text-white flex items-center justify-center gap-[13px] text-[9px] tracking-[1.5px] font-semibold max-[650px]:h-[30px] max-[650px]:text-[7px] max-[650px]:tracking-[1px] max-[650px]:gap-[7px]">
-    <span>YOUR BEAUTY ROUTINE, UPGRADED</span>
-    <span class="text-[#c7a98a]">✦</span>
-    <span>FREE SHIPPING ON ORDERS OVER Rp500.000</span>
-  </div>
-
   <header
     class="h-[82px] px-[5.5%] grid grid-cols-[1fr_auto_1fr] items-center bg-white relative z-10 border-b border-[#f0eee9] max-[900px]:px-[4%] max-[650px]:h-[68px] max-[650px]:grid-cols-[42px_1fr_1fr] max-[650px]:px-[5%]">
     <button
@@ -78,34 +71,52 @@
         <span
           class="absolute -right-1 -top-1 bg-[#171614] text-white w-[15px] h-[15px] rounded-full text-[9px] grid place-items-center"
           id="bagCount">0</span>
-      </button>
-      <a href="/login"
+      </button>    
+      <a
+        href="/login"
         class="icon-button account-button relative cursor-pointer border-0 bg-transparent p-[5px] max-[650px]:hidden"
-        id="accountLink" aria-label="Account">
+        id="accountLink"
+        aria-label="Account"
+      >
         Login
       </a>
 
       <div class="relative" id="accountMenu" hidden>
-  <button
-    id="accountName"
-    type="button"
-    class="cursor-pointer text-[#222] text-[13px] font-semibold"
-  ></button>
+        <button
+          id="accountName"
+          type="button"
+          class="cursor-pointer text-[#222] text-[13px] font-semibold"
+        ></button>
 
-  <div
-    id="accountDropdown"
-    class="absolute right-0 top-full z-20 mt-3 w-32 border border-[#eee] bg-white p-2 shadow-lg"
-    hidden
-  >
-    <button
-      id="logoutButton"
-      type="button"
-      class="w-full px-3 py-2 text-left text-sm hover:bg-[#f7f5f2]"
-    >
-      Logout
-    </button>
-  </div>
-</div>
+        <div
+          id="accountDropdown"
+          class="absolute right-0 top-full z-20 mt-3 w-40 border border-[#eee] bg-white p-2 shadow-lg"
+          hidden
+        >
+          <a
+            href="/orders-page"
+            class="block w-full px-3 py-2 text-left text-sm hover:bg-[#f7f5f2]"
+          >
+            My Orders
+          </a>
+
+          <a
+            href="/admin"
+            id="adminDashboardLink"
+            class="hidden w-full px-3 py-2 text-left text-sm hover:bg-[#f7f5f2]"
+          >
+            Admin Dashboard
+          </a>
+
+          <button
+            id="logoutButton"
+            type="button"
+            class="w-full px-3 py-2 text-left text-sm hover:bg-[#f7f5f2]"
+          >
+            Logout
+          </button>
+        </div>
+      </div>
     </div>
   </header>
 
@@ -181,8 +192,9 @@
       </div>
       <div
         class="grid grid-cols-[1.2fr_1fr_1fr] gap-[17px] max-[650px]:grid-cols-2 max-[650px]:gap-[10px]">
-        <a class="h-[390px] relative overflow-hidden bg-[#e9e4dd] max-[900px]:h-[310px] max-[650px]:h-[290px] max-[650px]:col-span-2"
-          href="#bestsellers">
+        <a data-category-name="Makeup"
+          class="h-[390px] relative overflow-hidden bg-[#e9e4dd] max-[900px]:h-[310px] max-[650px]:h-[290px] max-[650px]:col-span-2"
+          href="/category/makeup">
           <img
             class="w-full h-full object-cover transition-transform duration-[600ms] group-hover:scale-[1.045] motion-reduce:transition-none"
             src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=900&q=85"
@@ -195,8 +207,9 @@
               class="font-serif font-medium text-[34px] max-[650px]:text-[27px]">Makeup</strong><i
               class="not-italic absolute right-[-65px] bottom-[5px] text-[20px] max-[650px]:right-[-48px]">↗</i></span>
         </a>
-        <a class="h-[390px] relative overflow-hidden bg-[#e9e4dd] max-[900px]:h-[310px] max-[650px]:h-[235px]"
-          href="#bestsellers">
+        <a data-category-name="Skincare"
+            class="h-[390px] relative overflow-hidden bg-[#e9e4dd] max-[900px]:h-[310px] max-[650px]:h-[235px]"
+            href="/category/skincare">
           <img
             class="w-full h-full object-cover transition-transform duration-[600ms] group-hover:scale-[1.045] motion-reduce:transition-none"
             src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=900&q=85"
@@ -209,8 +222,9 @@
               class="font-serif font-medium text-[34px] max-[650px]:text-[27px]">Skincare</strong><i
               class="not-italic absolute right-[-65px] bottom-[5px] text-[20px] max-[650px]:right-[-48px]">↗</i></span>
         </a>
-        <a class="h-[390px] relative overflow-hidden bg-[#e9e4dd] max-[900px]:h-[310px] max-[650px]:h-[235px]"
-          href="#bestsellers">
+        <a data-category-name="Fragrance"
+          class="h-[390px] relative overflow-hidden bg-[#e9e4dd] max-[900px]:h-[310px] max-[650px]:h-[235px]"
+          href="/category/fragrance">
           <img
             class="w-full h-full object-cover transition-transform duration-[600ms] group-hover:scale-[1.045] motion-reduce:transition-none"
             src="https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=900&q=85"

@@ -100,5 +100,4 @@ VALUES
  'An intimate everyday fragrance.', 649000,
  'https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=700&q=85', 12, TRUE);
 
--- No payment table. For a frontend-only demo, categories + products are enough.
--- Store password hashes, never plain-text passwords.
+

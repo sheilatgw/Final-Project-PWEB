@@ -38,19 +38,12 @@ func main() {
 	mux.Handle("GET /users", requireAdmin(http.HandlerFunc(getUsersListHandler)))
 	mux.Handle("GET /users/{id}", requireAdmin(http.HandlerFunc(getUserHandler)))
 
-	mux.HandleFunc("GET /{$}", func(w http.ResponseWriter, r *http.Request) {
-		http.ServeFile(w, r, "templates/index.html")
-	})
-
-	mux.HandleFunc("GET /login", func(w http.ResponseWriter, r *http.Request) {
-		http.ServeFile(w, r, "templates/login.html")
-	})
-
-	mux.Handle("GET /admin", requireAdminPage(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		http.ServeFile(w, r, "templates/admin.html")
-	})))
-
 	mux.HandleFunc("GET /products", productsHandler)
+
+	mux.HandleFunc("GET /categories", categoriesHandler)
+
+	mux.HandleFunc("GET /api/products/{id}", productDetailHandler)
+
 	mux.Handle("GET /cart", requireAuth(http.HandlerFunc(getCartHandler)))
 
 	mux.Handle("POST /cart/items", requireAuth(http.HandlerFunc(addCartItemHandler)))
@@ -80,6 +73,26 @@ func main() {
 	mux.Handle("GET /admin/orders/{id}", requireAdmin(http.HandlerFunc(adminOrderDetailHandler)),)
 
 	mux.Handle("PATCH /admin/orders/{id}/status", requireAdmin(http.HandlerFunc(updateAdminOrderStatusHandler)))
+
+	mux.HandleFunc("GET /{$}", func(w http.ResponseWriter, r *http.Request) {
+		http.ServeFile(w, r, "templates/index.html")
+	})
+
+	mux.HandleFunc("GET /login", func(w http.ResponseWriter, r *http.Request) {
+		http.ServeFile(w, r, "templates/login.html")
+	})
+
+	mux.Handle("GET /admin", requireAdminPage(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		http.ServeFile(w, r, "templates/admin.html")
+	})))
+
+	mux.HandleFunc("GET /products/{id}", func(w http.ResponseWriter, r *http.Request) {
+		http.ServeFile(w, r, "templates/product-detail.html")
+	})
+
+	mux.HandleFunc("GET /category/{slug}", func(w http.ResponseWriter, r *http.Request) {
+		http.ServeFile(w, r, "templates/category.html")
+	})
 
 	mux.HandleFunc("GET /register", func(w http.ResponseWriter, r *http.Request) {
 		http.ServeFile(w, r, "templates/register.html")
