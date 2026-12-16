@@ -228,6 +228,7 @@ function updatePagination() {
   const accountName = document.getElementById('accountName')
   const accountDropdown = document.getElementById('accountDropdown')
   const adminDashboardLink = document.getElementById('adminDashboardLink')
+  const wishlistLink = document.getElementById('wishlistLink')
   const myOrdersLink = document.getElementById('myOrdersLink')
   const logoutButton = document.getElementById('logoutButton')
 
@@ -246,6 +247,9 @@ function updatePagination() {
     if (!user) {
       accountLink.hidden = false
       accountMenu.hidden = true
+
+      if (shoppingBag) shoppingBag.hidden = false
+      if (wishlistLink) wishlistLink.hidden = false
       return
     }
 
@@ -261,6 +265,10 @@ function updatePagination() {
 
     if (shoppingBag) {
       shoppingBag.hidden = isAdmin
+    }
+
+    if (wishlistLink) {
+      wishlistLink.hidden = isAdmin
     }
 
     if (adminDashboardLink) {

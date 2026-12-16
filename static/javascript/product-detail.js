@@ -16,6 +16,21 @@ const productID = window.location.pathname.split('/').pop()
 
 let currentProduct = null
 
+function showActionToast(message) {
+    if (!actionMessage) return
+
+    actionMessage.textContent = message
+    actionMessage.classList.remove('opacity-0', 'invisible')
+    actionMessage.classList.add('opacity-100', 'visible')
+
+    clearTimeout(actionMessage.timeout)
+
+    actionMessage.timeout = setTimeout(() => {
+        actionMessage.classList.remove('opacity-100', 'visible')
+        actionMessage.classList.add('opacity-0', 'invisible')
+    }, 2500)
+}
+
 function formatPrice(price) {
     return new Intl.NumberFormat('id-ID', {
         style: 'currency',
@@ -92,7 +107,7 @@ addToBagButton.addEventListener('click', async () => {
 
     addToBagButton.disabled = true
     addToBagButton.textContent = 'ADDING...'
-    actionMessage.textContent = ''
+    showActionToast('')
 
     try {
         const response = await window.secureFetch('/cart/items', {
@@ -117,11 +132,11 @@ addToBagButton.addEventListener('click', async () => {
             throw new Error(data.error || 'Failed to add product')
         }
 
-        actionMessage.textContent = 'Product successfully added to your bag.'
+        showActionToast('Product successfully added to your bag.')
         await loadBagCount()
 
     } catch (error) {
-        actionMessage.textContent = error.message
+        showActionToast(error.message)
     } finally {
         addToBagButton.disabled = currentProduct.stock <= 0
         addToBagButton.textContent = 'ADD TO BAG'
