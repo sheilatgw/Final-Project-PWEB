@@ -43,6 +43,7 @@ func main() {
 	}
 
 	mux := http.NewServeMux()
+	registerFeedback(mux)
 
 	mux.HandleFunc("POST /auth/register", registerHandler)
 	mux.HandleFunc("POST /auth/login", loginHandler)
