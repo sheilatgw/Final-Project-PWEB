@@ -107,8 +107,8 @@ Sebelum menjalankan aplikasi, pastikan perangkat sudah memiliki:
 ### 1. Clone Repository
 
 ```bash
-git clone <repository-url>
-cd e-commerce
+git clone https://github.com/sheilatgw/Final-Project-PWEB.git
+cd Final-Project-PWEB
 ```
 
 ### 2. Jalankan MySQL
