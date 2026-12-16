@@ -8,19 +8,82 @@
 </head>
 
 <body class="min-h-screen bg-[#faf9f6] text-[#252525]">
+    <header
+    class="h-[82px] px-[5.5%] flex items-center justify-between items-center bg-white relative z-10 border-b border-[#f0eee9] max-[900px]:px-[4%] max-[650px]:h-[68px] max-[650px]:grid-cols-[42px_1fr_1fr] max-[650px]:px-[5%]">
+    <button
+      class="menu-toggle hidden relative cursor-pointer border-0 bg-transparent p-[5px] max-[650px]:flex max-[650px]:flex-col max-[650px]:gap-[5px] max-[650px]:w-[28px]"
+      id="menuToggle" aria-label="Open menu" aria-expanded="false">
+      <span
+        class="max-[650px]:h-px max-[650px]:w-[19px] max-[650px]:bg-[#171614]"></span>
+      <span
+        class="max-[650px]:h-px max-[650px]:w-[19px] max-[650px]:bg-[#171614]"></span>
+    </button>
 
-    <header class="border-b border-gray-200 bg-white">
-        <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
-            <a href="/" class="text-2xl font-semibold tracking-[0.25em]">
-                SEPH0RA
-            </a>
+    <a class="text-[27px] font-bold tracking-[4px] max-[650px]:text-[22px] max-[650px]:tracking-[3px] max-[650px]:justify-self-center" href="/">
+      SEPH0RA<span class="text-[#b58b69]">.</span>
+    </a>
 
-            <a href="/orders-page"
-               class="text-sm tracking-wide hover:underline">
-                MY ORDERS
-            </a>
+    <div
+      class="flex items-center justify-end gap-[20px] max-[650px]:gap-[10px]">
+      <button class="relative cursor-pointer border-0 bg-transparent p-[5px]"
+        id="bagButton" aria-label="Shopping bag">
+        <svg
+          class="w-[20px] h-[20px] fill-none stroke-current stroke-[1.5] stroke-linecap-round stroke-linejoin-round max-[650px]:w-[18px]"
+          viewBox="0 0 24 24">
+          <path d="M5 8h14l1 13H4L5 8Z" />
+          <path d="M9 9V6a3 3 0 0 1 6 0v3" />
+        </svg>
+        <span
+          class="absolute -right-1 -top-1 bg-[#171614] text-white w-[15px] h-[15px] rounded-full text-[9px] grid place-items-center"
+          id="bagCount">0</span>
+      </button>    
+      <a
+        href="/login"
+        class="icon-button account-button relative cursor-pointer border-0 bg-transparent p-[5px] max-[650px]:hidden"
+        id="accountLink"
+        aria-label="Account"
+      >
+        Login
+      </a>
+
+      <div class="relative" id="accountMenu" hidden>
+        <button
+          id="accountName"
+          type="button"
+          class="cursor-pointer text-[#222] text-[13px] font-semibold"
+        ></button>
+
+        <div
+          id="accountDropdown"
+          class="absolute right-0 top-full z-20 mt-3 w-40 border border-[#eee] bg-white p-2 shadow-lg"
+          hidden
+        >
+          <a
+            href="/orders-page"
+            class="block w-full px-3 py-2 text-left text-sm hover:bg-[#f7f5f2]"
+          >
+            My Orders
+          </a>
+
+          <a
+            href="/admin"
+            id="adminDashboardLink"
+            class="hidden w-full px-3 py-2 text-left text-sm hover:bg-[#f7f5f2]"
+          >
+            Admin Dashboard
+          </a>
+
+          <button
+            id="logoutButton"
+            type="button"
+            class="w-full px-3 py-2 text-left text-sm hover:bg-[#f7f5f2]"
+          >
+            Logout
+          </button>
         </div>
-    </header>
+      </div>
+    </div>
+  </header>
 
     <main class="mx-auto max-w-5xl px-6 py-12">
         <a href="/orders-page"
@@ -100,6 +163,8 @@
 
     </main>
 
+    <script src="/static/javascript/home-cart.js"></script>
     <script src="/static/javascript/order-detail.js"></script>
+    <script src="/static/javascript/main.js"></script>
 </body>
 </html>

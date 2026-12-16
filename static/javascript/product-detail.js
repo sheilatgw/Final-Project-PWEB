@@ -45,7 +45,7 @@ async function loadBagCount() {
 
 async function loadProduct() {
     try {
-        const response = await fetch(`/products/${encodeURIComponent(productID)}`)
+        const response = await fetch(`/api/products/${encodeURIComponent(productID)}`)
 
         if (!response.ok) {
             throw new Error('Product not found')
