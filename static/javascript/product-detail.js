@@ -95,7 +95,7 @@ addToBagButton.addEventListener('click', async () => {
     actionMessage.textContent = ''
 
     try {
-        const response = await fetch('/cart/items', {
+        const response = await window.secureFetch('/cart/items', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'

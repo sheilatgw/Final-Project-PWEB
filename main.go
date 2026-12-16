@@ -5,30 +5,44 @@ import (
 	"net/http"
 	"os"
 
+	"github.com/gorilla/csrf"
 	"github.com/gorilla/sessions"
 	"github.com/joho/godotenv"
 )
 
 func main() {
-    if err := godotenv.Load(); err != nil {
-        log.Fatal("Error loading .env file:", err)
-    }
+	if err := godotenv.Load(); err != nil {
+		log.Fatal("Error loading .env file:", err)
+	}
 
-    sessionSecret := os.Getenv("SESSION_SECRET")
-    if sessionSecret == "" {
-        log.Fatal("SESSION_SECRET environment variable is required")
-    }
+	sessionSecret := os.Getenv("SESSION_SECRET")
+	if sessionSecret == "" {
+		log.Fatal("SESSION_SECRET environment variable is required")
+	}
 
-    sessionStore = sessions.NewCookieStore([]byte(sessionSecret))
+	sessionStore = sessions.NewCookieStore([]byte(sessionSecret))
 
-    connectDatabase()
-    defer db.Close()
+	csrfSecret := os.Getenv("CSRF_SECRET")
+	if len(csrfSecret) < 32 {
+		log.Fatal("CSRF_SECRET must be at least 32 bytes")
+	}
 
-    if os.Getenv("SEED_ADMIN") == "true" {
-        seedAdmin()
-    }
+	sessionStore.Options = &sessions.Options{
+		Path:     "/",
+		MaxAge:   86400,
+		HttpOnly: true,
+		Secure:   os.Getenv("COOKIE_SECURE") == "true",
+		SameSite: http.SameSiteLaxMode,
+	}
 
-    mux := http.NewServeMux()
+	connectDatabase()
+	defer db.Close()
+
+	if os.Getenv("SEED_ADMIN") == "true" {
+		seedAdmin()
+	}
+
+	mux := http.NewServeMux()
 
 	mux.HandleFunc("POST /auth/register", registerHandler)
 	mux.HandleFunc("POST /auth/login", loginHandler)
@@ -70,7 +84,7 @@ func main() {
 
 	mux.Handle("GET /admin/orders", requireAdmin(http.HandlerFunc(adminOrdersHandler)))
 
-	mux.Handle("GET /admin/orders/{id}", requireAdmin(http.HandlerFunc(adminOrderDetailHandler)),)
+	mux.Handle("GET /admin/orders/{id}", requireAdmin(http.HandlerFunc(adminOrderDetailHandler)))
 
 	mux.Handle("PATCH /admin/orders/{id}/status", requireAdmin(http.HandlerFunc(updateAdminOrderStatusHandler)))
 
@@ -122,11 +136,11 @@ func main() {
 		http.ServeFile(w, r, "templates/order-detail.html")
 	})))
 
-	mux.Handle("GET /admin/products-page", requireAdmin(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+	mux.Handle("GET /admin/products-page", requireAdminPage(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		http.ServeFile(w, r, "templates/admin-products.html")
 	})))
 
-	mux.Handle("GET /admin/orders-page", requireAdmin(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+	mux.Handle("GET /admin/orders-page", requireAdminPage(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		http.ServeFile(w, r, "templates/admin-orders.html")
 	})))
 
@@ -135,9 +149,21 @@ func main() {
 		http.FileServer(http.Dir("static")),
 	))
 
+	mux.HandleFunc("GET /csrf-token", csrfTokenHandler)
+
 	log.Println("Server is running on :8080")
 
-	if err := http.ListenAndServe(":8080", mux); err != nil {
+	csrfMiddleware := csrf.Protect(
+		[]byte(csrfSecret),
+		csrf.Secure(os.Getenv("COOKIE_SECURE") == "true"),
+		csrf.Path("/"),
+		csrf.SameSite(csrf.SameSiteLaxMode),
+		csrf.TrustedOrigins([]string{"localhost:8080"}),
+	)
+
+	handler := securityHeaders(csrfMiddleware(mux))
+
+	if err := http.ListenAndServe(":8080", handler); err != nil {
 		log.Fatal(err)
 	}
 }

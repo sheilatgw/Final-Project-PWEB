@@ -165,7 +165,7 @@ async function loadPaymentSummary() {
   placeOrderButton.textContent = 'PROCESSING...'
 
   try {
-    const response = await fetch('/orders', {
+    const response = await window.secureFetch('/orders', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',

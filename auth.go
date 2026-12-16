@@ -51,12 +51,20 @@ func getSessionUserID(r *http.Request) (uint, bool) {
 }
 
 func clearSessionCookie(w http.ResponseWriter, r *http.Request) error {
-	session, err := sessionStore.Get(r, sessionCookieName)
-	if err != nil {
-		return err
-	}
+    session, err := sessionStore.Get(r, sessionCookieName)
+    if err != nil {
+        return err
+    }
 
-	session.Options.MaxAge = -1
+    session.Options = &sessions.Options{
+        Path:     "/",
+        MaxAge:   -1,
+        HttpOnly: true,
+        Secure:   os.Getenv("COOKIE_SECURE") == "true",
+        SameSite: http.SameSiteLaxMode,
+    }
 
-	return session.Save(r, w)
+    delete(session.Values, "user_id")
+
+    return session.Save(r, w)
 }

@@ -349,7 +349,7 @@ async function updateOrderStatus() {
     button.textContent = 'Updating...'
 
     try {
-        const response = await fetch(
+        const response = await window.secureFetch(
             `/admin/orders/${encodeURIComponent(selectedOrderID)}/status`,
             {
                 method: 'PATCH',
@@ -406,7 +406,7 @@ document.getElementById('updateStatusButton')
 document.getElementById('logoutButton')
     .addEventListener('click', async () => {
         try {
-            const response = await fetch('/auth/logout', {
+            const response = await window.secureFetch('/auth/logout', {
                 method: 'POST',
                 credentials: 'same-origin'
             })

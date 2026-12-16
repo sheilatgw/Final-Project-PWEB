@@ -276,9 +276,8 @@
 
   logoutButton?.addEventListener('click', async () => {
     try {
-      const response = await fetch('/auth/logout', {
+      const response = await window.secureFetch('/auth/logout', {
         method: 'POST',
-        credentials: 'same-origin',
       })
 
       if (!response.ok) {

@@ -145,14 +145,14 @@ cartItems.addEventListener('click', async (event) => {
     cartMessage.textContent = ''
 
     if (action === 'delete') {
-      const response = await fetch(`/cart/items/${id}`, {
+      const response = await window.secureFetch(`/cart/items/${id}`, {
         method: 'DELETE',
         credentials: 'same-origin',
       })
 
       if (!response.ok) {
-        const data = await response.json()
-        throw new Error(data.error || 'Failed to remove product')
+          const data = await response.json()
+          throw new Error(data.error || 'Failed to update quantity')
       }
     }
 
@@ -168,7 +168,7 @@ cartItems.addEventListener('click', async (event) => {
         throw new Error('Maximum available stock reached')
       }
 
-      const response = await fetch(`/cart/items/${id}`, {
+      const response = await window.secureFetch(`/cart/items/${id}`, {
         method: 'PATCH',
         headers: {
           'Content-Type': 'application/json',
@@ -178,8 +178,8 @@ cartItems.addEventListener('click', async (event) => {
       })
 
       if (!response.ok) {
-        const data = await response.json()
-        throw new Error(data.error || 'Failed to update quantity')
+          const data = await response.json()
+          throw new Error(data.error || 'Failed to update quantity')
       }
     }
 

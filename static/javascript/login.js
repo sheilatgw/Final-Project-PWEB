@@ -6,7 +6,7 @@ const form = document.getElementById('loginForm');
       message.textContent = 'Logging in...';
 
       try {
-        const response = await fetch('/auth/login', {
+        const response = await window.secureFetch('/auth/login', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           credentials: 'include',

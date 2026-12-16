@@ -48,7 +48,7 @@ async function loadBagCount() {
 
 async function addToBag(productId, productName) {
   try {
-    const response = await fetch('/cart/items', {
+    const response = await window.secureFetch('/cart/items', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',

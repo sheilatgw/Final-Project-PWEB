@@ -294,7 +294,7 @@ async function saveProduct(event) {
     formError.classList.add('hidden')
 
     try {
-        const response = await fetch(
+        const response = await window.secureFetch(
             isEditing
                 ? `/admin/products/${encodeURIComponent(productID)}`
                 : '/admin/products',
@@ -344,7 +344,7 @@ async function deleteProduct(id) {
     if (!confirmed) return
 
     try {
-        const response = await fetch(`/admin/products/${encodeURIComponent(id)}`, {
+        const response = await window.secureFetch(`/admin/products/${encodeURIComponent(id)}`, {
             method: 'DELETE',
             credentials: 'same-origin'
         })
@@ -401,7 +401,7 @@ productsTable.addEventListener('click', event => {
 document.getElementById('logoutButton')
     .addEventListener('click', async () => {
         try {
-            const response = await fetch('/auth/logout', {
+            const response = await window.secureFetch('/auth/logout', {
                 method: 'POST',
                 credentials: 'same-origin'
             })

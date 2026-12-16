@@ -2,7 +2,10 @@ package main
 
 import (
 	"context"
+	"database/sql"
 	"net/http"
+
+	"github.com/gorilla/csrf"
 )
 
 type contextKey string
@@ -34,11 +37,18 @@ func requireAuth(next http.Handler) http.Handler {
 			&user.CreatedAt,
 		)
 
-		if err != nil {
+		if err == sql.ErrNoRows {
 			_ = clearSessionCookie(w, r)
 
 			writeJSON(w, http.StatusUnauthorized, map[string]string{
-				"error": "User not found",
+				"error": "Unauthorized",
+			})
+			return
+		}
+
+		if err != nil {
+			writeJSON(w, http.StatusInternalServerError, map[string]string{
+				"error": "Failed to authenticate user",
 			})
 			return
 		}
@@ -76,6 +86,12 @@ func meHandler(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, user)
 }
 
+func csrfTokenHandler(w http.ResponseWriter, r *http.Request) {
+	writeJSON(w, http.StatusOK, map[string]string{
+		"csrf_token": csrf.Token(r),
+	})
+}
+
 func requireAdminPage(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		userID, valid := getSessionUserID(r)
@@ -93,11 +109,22 @@ func requireAdminPage(next http.Handler) http.Handler {
 			WHERE id = ?
 		`, userID).Scan(&role)
 
-		if err != nil || role != "admin" {
-			if err != nil {
-				_ = clearSessionCookie(w, r)
-			}
+		if err == sql.ErrNoRows {
+			_ = clearSessionCookie(w, r)
+			renderAccessDenied(w)
+			return
+		}
 
+		if err != nil {
+			http.Error(
+				w,
+				"Internal Server Error",
+				http.StatusInternalServerError,
+			)
+			return
+		}
+
+		if role != "admin" {
 			renderAccessDenied(w)
 			return
 		}
@@ -134,4 +161,18 @@ func renderAccessDenied(w http.ResponseWriter) {
 		</body>
 		</html>
 	`))
+}
+
+func securityHeaders(next http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("X-Content-Type-Options", "nosniff")
+		w.Header().Set("X-Frame-Options", "DENY")
+		w.Header().Set("Referrer-Policy", "strict-origin-when-cross-origin")
+		w.Header().Set(
+			"Permissions-Policy",
+			"camera=(), microphone=(), geolocation=()",
+		)
+
+		next.ServeHTTP(w, r)
+	})
 }

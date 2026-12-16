@@ -12,7 +12,7 @@ import (
 
 func registerHandler(w http.ResponseWriter, r *http.Request) {
 	var request RegisterRequest
-
+	r.Body = http.MaxBytesReader(w, r.Body, 1<<20)
 	decoder := json.NewDecoder(r.Body)
 	decoder.DisallowUnknownFields()
 
@@ -75,10 +75,14 @@ func registerHandler(w http.ResponseWriter, r *http.Request) {
 	})
 }
 
+
 func loginHandler(w http.ResponseWriter, r *http.Request) {
 	var request LoginRequest
+	r.Body = http.MaxBytesReader(w, r.Body, 1<<20)
+	decoder := json.NewDecoder(r.Body)
+	decoder.DisallowUnknownFields()
 
-	if err := json.NewDecoder(r.Body).Decode(&request); err != nil {
+	if err := decoder.Decode(&request); err != nil {
 		writeJSON(w, http.StatusBadRequest, map[string]string{
 			"error": "Invalid request body",
 		})
@@ -86,6 +90,13 @@ func loginHandler(w http.ResponseWriter, r *http.Request) {
 	}
 
 	email := strings.ToLower(strings.TrimSpace(request.Email))
+
+	if email == "" || request.Password == "" {
+		writeJSON(w, http.StatusBadRequest, map[string]string{
+			"error": "Email and password are required",
+		})
+		return
+	}
 
 	var user User
 	var passwordHash string
@@ -103,7 +114,21 @@ func loginHandler(w http.ResponseWriter, r *http.Request) {
 		&user.CreatedAt,
 	)
 
-	if err != nil || bcrypt.CompareHashAndPassword(
+	if err == sql.ErrNoRows {
+		writeJSON(w, http.StatusUnauthorized, map[string]string{
+			"error": "Invalid email or password",
+		})
+		return
+	}
+
+	if err != nil {
+		writeJSON(w, http.StatusInternalServerError, map[string]string{
+			"error": "Failed to authenticate user",
+		})
+		return
+	}
+
+	if bcrypt.CompareHashAndPassword(
 		[]byte(passwordHash),
 		[]byte(request.Password),
 	) != nil {
@@ -125,6 +150,7 @@ func loginHandler(w http.ResponseWriter, r *http.Request) {
 		"user":    user,
 	})
 }
+
 
 func logoutHandler(w http.ResponseWriter, r *http.Request) {
 	if err := clearSessionCookie(w, r); err != nil {
