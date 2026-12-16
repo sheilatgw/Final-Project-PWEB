@@ -129,7 +129,7 @@ Kemudian import database:
 
 1. Pilih database `seph0ra`.
 2. Buka tab **Import**.
-3. Pilih file `database/seph0ra.sql`.
+3. Pilih file `seph0ra.sql`.
 4. Klik **Import**.
 
 ### 4. Konfigurasi Environment Variables

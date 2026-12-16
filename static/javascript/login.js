@@ -25,9 +25,13 @@ const form = document.getElementById('loginForm');
           name: data.user.name || data.user.Name,
           role: data.user.role || data.user.Role
         }));
-
-        window.location.href = '/';
+        
+        if (data.user.role === 'admin') {
+          window.location.href = '/admin'
+        } else {
+          window.location.href = '/';
+        }
       } catch (error) {
         message.textContent = error.message;
       }
-    });
+});

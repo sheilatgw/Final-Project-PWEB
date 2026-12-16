@@ -41,6 +41,7 @@
 
     <div
       class="flex items-center justify-end gap-[20px] max-[650px]:gap-[10px]">
+      <div id="shoppingBag" class="relative">
       <button class="relative cursor-pointer border-0 bg-transparent p-[5px]"
         id="bagButton" aria-label="Shopping bag">
         <svg
@@ -52,7 +53,11 @@
         <span
           class="absolute -right-1 -top-1 bg-[#171614] text-white w-[15px] h-[15px] rounded-full text-[9px] grid place-items-center"
           id="bagCount">0</span>
-      </button>    
+      </button> 
+      </div> 
+      <a href="/admin" id="adminDashboardLink" class="hidden text-left text-sm hover:bg-[#f7f5f2]">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-monitor-activity preview-icon"><path d="M12 17v4"/><path d="M18 10h-2.315a1 1 0 0 0-.932.64l-.787 2.034a.5.5 0 0 1-.932 0l-2.068-5.348a.5.5 0 0 0-.932 0l-.787 2.035a1 1 0 0 1-.932.639H6"/><path d="M8 21h8"/><rect x="2" y="3" width="20" height="14" rx="2"/></svg>
+      </a>  
       <a
         href="/login"
         class="icon-button account-button relative cursor-pointer border-0 bg-transparent p-[5px] max-[650px]:hidden"
@@ -76,17 +81,10 @@
         >
           <a
             href="/orders-page"
+            id="myOrdersLink"
             class="block w-full px-3 py-2 text-left text-sm hover:bg-[#f7f5f2]"
           >
             My Orders
-          </a>
-
-          <a
-            href="/admin"
-            id="adminDashboardLink"
-            class="hidden w-full px-3 py-2 text-left text-sm hover:bg-[#f7f5f2]"
-          >
-            Admin Dashboard
           </a>
 
           <button

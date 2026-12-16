@@ -214,11 +214,13 @@
     loadProducts()
   }
 
+  const shoppingBag = document.getElementById('shoppingBag')
   const accountLink = document.getElementById('accountLink')
   const accountMenu = document.getElementById('accountMenu')
   const accountName = document.getElementById('accountName')
   const accountDropdown = document.getElementById('accountDropdown')
   const adminDashboardLink = document.getElementById('adminDashboardLink')
+  const myOrdersLink = document.getElementById('myOrdersLink')
   const logoutButton = document.getElementById('logoutButton')
 
   function updateAccountHeader() {
@@ -249,8 +251,16 @@
     const isAdmin =
       String(user.role || '').toLowerCase() === 'admin'
 
+    if (shoppingBag) {
+      shoppingBag.hidden = isAdmin
+    }
+
     if (adminDashboardLink) {
       adminDashboardLink.classList.toggle('hidden', !isAdmin)
+    }
+
+    if (myOrdersLink) {
+      myOrdersLink.classList.toggle('hidden', isAdmin)
     }
 
     if (accountDropdown) {

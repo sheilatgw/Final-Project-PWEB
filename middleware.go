@@ -176,3 +176,31 @@ func securityHeaders(next http.Handler) http.Handler {
 		next.ServeHTTP(w, r)
 	})
 }
+
+func requireCustomer(next http.Handler) http.Handler {
+	return requireAuth(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		user, ok := r.Context().Value(userContextKey).(User)
+
+		if !ok || user.Role != "customer" {
+			writeJSON(w, http.StatusForbidden, map[string]string{
+				"error": "Customer access required",
+			})
+			return
+		}
+
+		next.ServeHTTP(w, r)
+	}))
+}
+
+func requireCustomerPage(next http.Handler) http.Handler {
+	return requireAuth(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		user, ok := r.Context().Value(userContextKey).(User)
+
+		if !ok || user.Role != "customer" {
+			renderAccessDenied(w)
+			return
+		}
+
+		next.ServeHTTP(w, r)
+	}))
+}
