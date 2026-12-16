@@ -8,17 +8,88 @@
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="text-[#171614]">
-  <header class="flex justify-between items-center border-b px-[6%] py-6">
-    <a href="/" class="font-bold text-2xl tracking-widest">SEPH0RA</a>
-    <a href="/cart-page" class="text-sm">Shopping bag →</a>
+  <header
+    class="h-[82px] px-[5.5%] flex items-center justify-between items-center bg-white relative z-10 border-b border-[#f0eee9] max-[900px]:px-[4%] max-[650px]:h-[68px] max-[650px]:grid-cols-[42px_1fr_1fr] max-[650px]:px-[5%]">
+    <button
+      class="menu-toggle hidden relative cursor-pointer border-0 bg-transparent p-[5px] max-[650px]:flex max-[650px]:flex-col max-[650px]:gap-[5px] max-[650px]:w-[28px]"
+      id="menuToggle" aria-label="Open menu" aria-expanded="false">
+      <span
+        class="max-[650px]:h-px max-[650px]:w-[19px] max-[650px]:bg-[#171614]"></span>
+      <span
+        class="max-[650px]:h-px max-[650px]:w-[19px] max-[650px]:bg-[#171614]"></span>
+    </button>
+
+    <a class="text-[27px] font-bold tracking-[4px] max-[650px]:text-[22px] max-[650px]:tracking-[3px] max-[650px]:justify-self-center" href="/">
+      SEPH0RA<span class="text-[#b58b69]">.</span>
+    </a>
+
+    <div
+      class="flex items-center justify-end gap-[20px] max-[650px]:gap-[10px]">
+      <a href="/wishlist-page" aria-label="Wishlist" title="Wishlist" class="text-2xl leading-none hover:text-rose-600">♡</a>
+      <div id="shoppingBag" class="relative">
+      <button class="relative cursor-pointer border-0 bg-transparent p-[5px]"
+        id="bagButton" aria-label="Shopping bag">
+        <svg
+          class="w-[20px] h-[20px] fill-none stroke-current stroke-[1.5] stroke-linecap-round stroke-linejoin-round max-[650px]:w-[18px]"
+          viewBox="0 0 24 24">
+          <path d="M5 8h14l1 13H4L5 8Z" />
+          <path d="M9 9V6a3 3 0 0 1 6 0v3" />
+        </svg>
+        <span
+          class="absolute -right-1 -top-1 bg-[#171614] text-white w-[15px] h-[15px] rounded-full text-[9px] grid place-items-center"
+          id="bagCount">0</span>
+      </button> 
+      </div> 
+      <a href="/admin" id="adminDashboardLink" class="hidden text-left text-sm hover:bg-[#f7f5f2]">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-monitor-activity preview-icon"><path d="M12 17v4"/><path d="M18 10h-2.315a1 1 0 0 0-.932.64l-.787 2.034a.5.5 0 0 1-.932 0l-2.068-5.348a.5.5 0 0 0-.932 0l-.787 2.035a1 1 0 0 1-.932.639H6"/><path d="M8 21h8"/><rect x="2" y="3" width="20" height="14" rx="2"/></svg>
+      </a>  
+      <a
+        href="/login"
+        class="icon-button account-button relative cursor-pointer border-0 bg-transparent p-[5px] max-[650px]:hidden"
+        id="accountLink"
+        aria-label="Account"
+      >
+        Login
+      </a>
+
+      <div class="relative" id="accountMenu" hidden>
+        <button
+          id="accountName"
+          type="button"
+          class="cursor-pointer text-[#222] text-[13px] font-semibold"
+        ></button>
+
+        <div
+          id="accountDropdown"
+          class="absolute right-0 top-full z-20 mt-3 w-40 border border-[#eee] bg-white p-2 shadow-lg"
+          hidden
+        >
+          <a
+            href="/orders-page"
+            id="myOrdersLink"
+            class="block w-full px-3 py-2 text-left text-sm hover:bg-[#f7f5f2]"
+          >
+            My Orders
+          </a>
+
+          <button
+            id="logoutButton"
+            type="button"
+            class="w-full px-3 py-2 text-left text-sm hover:bg-[#f7f5f2]"
+          >
+            Logout
+          </button>
+        </div>
+      </div>
+    </div>
   </header>
-  <main class="max-w-6xl mx-auto px-6 py-14">
-    <a href="/" class="text-sm underline">Continue shopping</a>
+  <main class="max-w-6xl mx-auto px-6 py-10">
     <h1 class="mt-8 text-4xl font-serif">My wishlist</h1>
     <p role="status" id="wishlistInfo" class="mt-3 text-stone-600">Loading…</p>
     <div id="wishlist" class="mt-8 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-5 gap-y-10"></div>
   </main>
   <script src="/static/javascript/csrf.js"></script>
   <script src="/static/javascript/feedback.js"></script>
+  <script src="/static/javascript/main.js"></script>
 </body>
 </html>
