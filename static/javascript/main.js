@@ -225,10 +225,10 @@
     let user = null
 
     try {
-      user = JSON.parse(localStorage.getItem('maisonUser') || 'null')
+      user = JSON.parse(localStorage.getItem('seph0raUser') || 'null')
     } catch (error) {
-      console.error('Invalid maisonUser data:', error)
-      localStorage.removeItem('maisonUser')
+      console.error('Invalid seph0raUser data:', error)
+      localStorage.removeItem('seph0raUser')
     }
 
     if (!accountLink || !accountMenu) return
@@ -284,7 +284,7 @@
         throw new Error('Logout failed')
       }
 
-      localStorage.removeItem('maisonUser')
+      localStorage.removeItem('seph0raUser')
       window.location.href = '/login'
 
     } catch (error) {

@@ -17,16 +17,11 @@ const form = document.getElementById('loginForm');
         });
 
         const data = await response.json();
-        console.log('Login response:', data)
-console.log('User data:', data.user)
-       
-        console.log('Set-Cookie:', response.headers.get('set-cookie'));
-
         if (!response.ok) {
           throw new Error(data.error || 'Login failed');
         }
 
-        localStorage.setItem('maisonUser', JSON.stringify({
+        localStorage.setItem('seph0raUser', JSON.stringify({
           name: data.user.name || data.user.Name,
           role: data.user.role || data.user.Role
         }));

@@ -173,7 +173,7 @@ async function loadCategoryProducts() {
 
     categoryTitle.textContent = category.name
     breadcrumbCategory.textContent = category.name
-    document.title = `${category.name} | Maison Beauty`
+    document.title = `${category.name} | Seph0ra Beauty`
 
     const productsResponse = await fetch(
       `/products?category_id=${category.id}`

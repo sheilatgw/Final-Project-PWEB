@@ -408,7 +408,7 @@ document.getElementById('logoutButton')
 
             if (!response.ok) throw new Error('Logout failed')
 
-            localStorage.removeItem('maisonUser')
+            localStorage.removeItem('seph0raUser')
             window.location.href = '/'
         } catch (error) {
             alert(error.message)
