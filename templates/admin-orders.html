@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orders | SEPH0RA Admin</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body { font-family: 'DM Sans', sans-serif; }
+    </style>
+</head>
+
+<body class="min-h-screen bg-[#f7f6f3] text-[#222]">
+
+<div class="flex min-h-screen">
+
+    <aside class="hidden w-64 shrink-0 border-r border-[#e9e7e2] bg-white p-6 md:block">
+        <a href="/" class="text-2xl font-bold tracking-[0.2em]">
+            SEPH0RA<span class="text-[#a58b70]">.</span>
+        </a>
+
+        <p class="mt-2 text-xs uppercase tracking-widest text-gray-400">
+            Administration
+        </p>
+
+        <nav class="mt-12 space-y-2">
+            <a href="/admin"
+               class="block rounded-lg px-4 py-3 text-sm font-medium text-gray-500 hover:bg-gray-100">
+                Dashboard
+            </a>
+
+            <a href="/admin/products-page"
+               class="block rounded-lg px-4 py-3 text-sm font-medium text-gray-500 hover:bg-gray-100">
+                Products
+            </a>
+
+            <a href="/admin/orders-page"
+               class="block rounded-lg bg-[#171614] px-4 py-3 text-sm font-semibold text-white">
+                Orders
+            </a>
+        </nav>
+
+        <button id="logoutButton"
+                class="absolute bottom-8 text-sm font-medium text-red-600 hover:text-red-800">
+            Logout
+        </button>
+    </aside>
+
+    <main class="min-w-0 flex-1 p-6 md:p-10">
+
+        <header class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+                <p class="text-sm text-gray-400">Administration / Orders</p>
+                <h1 class="mt-1 text-3xl font-semibold">Orders</h1>
+                <p class="mt-2 text-sm text-gray-500">
+                    Manage customer orders.
+                </p>
+            </div>
+
+            <a href="/"
+               class="text-sm font-medium underline underline-offset-4">
+                View website
+            </a>
+        </header>
+
+        <section class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+
+            <div class="rounded-xl border border-[#e9e7e2] bg-white p-6">
+                <p class="text-sm text-gray-500">Total Orders</p>
+                <p id="totalOrders" class="mt-3 text-4xl font-semibold">—</p>
+            </div>
+
+            <div class="rounded-xl border border-[#e9e7e2] bg-white p-6">
+                <p class="text-sm text-gray-500">Pending</p>
+                <p id="pendingOrders" class="mt-3 text-4xl font-semibold">—</p>
+            </div>
+
+            <div class="rounded-xl border border-[#e9e7e2] bg-white p-6">
+                <p class="text-sm text-gray-500">Processed</p>
+                <p id="processedOrders" class="mt-3 text-4xl font-semibold">—</p>
+            </div>
+
+            <div class="rounded-xl border border-[#e9e7e2] bg-white p-6">
+                <p class="text-sm text-gray-500">Cancelled</p>
+                <p id="cancelledOrders" class="mt-3 text-4xl font-semibold">—</p>
+            </div>
+
+        </section>
+
+        <section class="mt-10 overflow-hidden rounded-xl border border-[#e9e7e2] bg-white">
+
+            <div class="flex flex-wrap items-center justify-between gap-4 border-b border-[#e9e7e2] p-6">
+
+                <div>
+                    <h2 class="text-lg font-semibold">Order List</h2>
+                    <p class="mt-1 text-sm text-gray-400">
+                        All customer orders
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-3">
+
+                    <select id="statusFilter"
+                            class="rounded-lg border border-gray-200 bg-white px-4 py-2 text-sm outline-none focus:border-black">
+                        <option value="all">All Status</option>
+                        <option value="pending">Pending</option>
+                        <option value="processed">Processed</option>
+                        <option value="cancelled">Cancelled</option>
+                    </select>
+
+                    <button id="refreshButton"
+                            class="rounded-lg bg-[#171614] px-4 py-2 text-sm font-medium text-white hover:bg-[#333]">
+                        Refresh
+                    </button>
+
+                </div>
+            </div>
+
+            <div id="errorMessage"
+                 class="hidden m-6 rounded-lg bg-red-50 p-4 text-sm text-red-600">
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-left text-sm">
+
+                    <thead class="bg-[#faf9f7] text-xs uppercase tracking-wider text-gray-400">
+                        <tr>
+                            <th class="px-6 py-4">Order</th>
+                            <th class="px-6 py-4">Customer</th>
+                            <th class="px-6 py-4">Date</th>
+                            <th class="px-6 py-4">Total</th>
+                            <th class="px-6 py-4">Payment</th>
+                            <th class="px-6 py-4">Status</th>
+                            <th class="px-6 py-4">Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="ordersTable">
+                        <tr>
+                            <td colspan="7" class="px-6 py-10 text-center text-gray-400">
+                                Loading orders...
+                            </td>
+                        </tr>
+                    </tbody>
+
+                </table>
+            </div>
+
+        </section>
+
+        <p class="mt-8 text-center text-xs text-gray-400">
+            © 2026 SEPH0RA. Admin Dashboard.
+        </p>
+
+    </main>
+</div>
+
+<div id="orderModal"
+     class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4">
+
+    <div class="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-xl bg-white p-6">
+
+        <div class="flex items-center justify-between border-b border-gray-100 pb-5">
+            <div>
+                <p class="text-xs uppercase tracking-widest text-gray-400">
+                    Order Information
+                </p>
+                <h2 id="modalOrderCode" class="mt-1 text-xl font-semibold">
+                    Order Details
+                </h2>
+            </div>
+
+            <button id="closeOrderModal"
+                    class="text-2xl text-gray-400 hover:text-black">
+                &times;
+            </button>
+        </div>
+
+        <div id="orderDetailContent" class="space-y-6 py-6">
+            Loading order details...
+        </div>
+
+        <div id="statusSection" class="hidden border-t border-gray-100 pt-5">
+            <label for="newOrderStatus" class="mb-2 block text-sm font-medium">
+                Update Order Status
+            </label>
+
+            <div class="flex flex-wrap gap-3">
+                <select id="newOrderStatus"
+                        class="flex-1 rounded-lg border border-gray-200 bg-white px-4 py-3 text-sm outline-none focus:border-black">
+                    <option value="processed">Processed</option>
+                    <option value="cancelled">Cancelled</option>
+                </select>
+
+                <button id="updateStatusButton"
+                        class="rounded-lg bg-[#171614] px-5 py-3 text-sm font-medium text-white hover:bg-[#333]">
+                    Update Status
+                </button>
+            </div>
+
+            <p class="mt-2 text-xs text-gray-400">
+                Only pending orders can have their status updated.
+            </p>
+        </div>
+
+        <div id="orderModalError"
+             class="hidden mt-4 rounded-lg bg-red-50 p-3 text-sm text-red-600">
+        </div>
+
+    </div>
+</div>
+
+<script src="/static/javascript/admin-orders.js"></script>
+
+</body>
+</html>

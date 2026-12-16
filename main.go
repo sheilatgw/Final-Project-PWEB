@@ -65,6 +65,22 @@ func main() {
 
 	mux.Handle("GET /orders/{id}", requireAuth(http.HandlerFunc(getOrderDetailHandler)))
 
+	mux.Handle("GET /admin/products", requireAdmin(http.HandlerFunc(adminProductsHandler)))
+
+	mux.Handle("POST /admin/products", requireAdmin(http.HandlerFunc(createAdminProductHandler)))
+
+	mux.Handle("PUT /admin/products/{id}", requireAdmin(http.HandlerFunc(updateAdminProductHandler)))
+
+	mux.Handle("DELETE /admin/products/{id}", requireAdmin(http.HandlerFunc(deleteAdminProductHandler)))
+
+	mux.Handle("GET /admin/categories", requireAdmin(http.HandlerFunc(adminCategoriesHandler)))
+
+	mux.Handle("GET /admin/orders", requireAdmin(http.HandlerFunc(adminOrdersHandler)))
+
+	mux.Handle("GET /admin/orders/{id}", requireAdmin(http.HandlerFunc(adminOrderDetailHandler)),)
+
+	mux.Handle("PATCH /admin/orders/{id}/status", requireAdmin(http.HandlerFunc(updateAdminOrderStatusHandler)))
+
 	mux.HandleFunc("GET /register", func(w http.ResponseWriter, r *http.Request) {
 		http.ServeFile(w, r, "templates/register.html")
 	})
@@ -91,6 +107,14 @@ func main() {
 
 	mux.Handle("GET /order-detail", requireAuth(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		http.ServeFile(w, r, "templates/order-detail.html")
+	})))
+
+	mux.Handle("GET /admin/products-page", requireAdmin(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		http.ServeFile(w, r, "templates/admin-products.html")
+	})))
+
+	mux.Handle("GET /admin/orders-page", requireAdmin(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		http.ServeFile(w, r, "templates/admin-orders.html")
 	})))
 
 	mux.Handle("/static/", http.StripPrefix(

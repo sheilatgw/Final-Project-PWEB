@@ -20,7 +20,6 @@
 
   <div class="flex min-h-screen">
 
-    <!-- Sidebar -->
     <aside class="hidden w-64 shrink-0 border-r border-[#e9e7e2] bg-white p-6 md:block">
       <a href="/" class="text-2xl font-bold tracking-[0.2em]">
         SEPH0RA<span class="text-[#a58b70]">.</span>
@@ -31,10 +30,20 @@
       </p>
 
       <nav class="mt-12 space-y-2">
-        <a href="/admin"
-          class="block rounded-lg bg-[#171614] px-4 py-3 text-sm font-semibold text-white">
-          Dashboard
-        </a>
+          <a href="/admin"
+            class="block rounded-lg bg-[#171614] px-4 py-3 text-sm font-semibold text-white">
+              Dashboard
+          </a>
+
+          <a href="/admin/products-page"
+            class="block rounded-lg px-4 py-3 text-sm font-medium text-gray-500 hover:bg-gray-100">
+              Products
+          </a>
+
+          <a href="/admin/orders-page"
+            class="block rounded-lg px-4 py-3 text-sm font-medium text-gray-500 hover:bg-gray-100">
+              Orders
+          </a>
       </nav>
 
       <button id="logoutButton"
